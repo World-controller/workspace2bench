@@ -1,3 +1,15 @@
+---
+license: apache-2.0
+task: other
+language:
+- zh
+- en
+tags:
+- agent
+- evaluation
+- code
+---
+
 # Workspace2Bench v0.2.1
 
 GitHub：https://github.com/World-controller/workspace2bench  
