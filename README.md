@@ -1,5 +1,10 @@
 # Workspace2Bench v0.2.1
 
+GitHub：https://github.com/World-controller/workspace2bench  
+魔搭：https://modelscope.cn/datasets/GoAndRun/workspace2bench
+
+v0.2.1 已通过独立复审：105 项测试、16 项校准及干净目录复现通过。当前真实 LLM 实跑为 0；仅发布纯代码与原创合成夹具。NIST 源数据及实际轨迹不随仓库分发。
+
 将科学计算材料整理为可重置工作空间，用多步工具调用执行任务，再按产物自动评分、归档和导出。Python **3.9+**，运行与测试只需标准库，无 GPU 或外部服务依赖。
 
 当前实测材料是 NIST 两项独立研究的真实观测：Misra1a（14 条吸附实验观测）与 Bennett5（154 条超导磁化观测）。任务工作空间、拟合器、工具 Harness、评分器与导出器均为本项目原创；工作空间是围绕公开材料构建的适配案例，不是两个外部完整工程的迁移成果。代码采用 [Apache-2.0](LICENSE)，NIST 材料属于 SRD 140，当前不具有已确认的开放再分发许可；代码发布包不含这些材料、任务副本或轨迹，见[数据处理说明](THIRD_PARTY_DATA.md)。
@@ -63,7 +68,7 @@ python3 -m w2b export-dataflow runs/my-model-runs runs/my-model-dataset
 - `w2b/dataflow_export.py`：JSONL 导出与可选 FileStorage 读取。
 - `w2b/v02.py`：校准、两材料同流程与干净目录复现。
 - `tests/`：原流程、审计回归和 v0.2 功能测试。
-- [v0.1 指南](docs/V01_GUIDE.md)、[历史结果](MVP_RESULTS.md)、[既有审计](AUDIT_MVP.md)。历史审计结论对应当时版本；v0.2.1 修复尚待独立复审。旧 v0.2.0 多步归档缺少必需身份锚点，当前验证器会拒绝，不能静默补字段后声称来源已验证。
+- [v0.1 指南](docs/V01_GUIDE.md)、[历史结果](MVP_RESULTS.md)、[既有审计](AUDIT_MVP.md)。历史审计结论对应当时版本；v0.2.1 修复已通过独立复审。旧 v0.2.0 多步归档缺少必需身份锚点，当前验证器会拒绝，不能静默补字段后声称来源已验证。
 
 ## 代码发布包
 
