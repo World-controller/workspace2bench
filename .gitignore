@@ -2,5 +2,7 @@ __pycache__/
 *.pyc
 # NIST SRD 140 redistribution permission is not established.
 materials/nist/*/source.dat
-runs/
+# Publish only the audited CC0 model baseline; keep all other local runs private.
+runs/*
+!runs/llm-baseline-20261227/
 dist/

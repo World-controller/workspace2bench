@@ -1,0 +1,8 @@
+{
+  "raw_rows": 344,
+  "retained_rows": 114,
+  "dropped_rows": 230,
+  "reasons": {
+    "outside_years": 230
+  }
+}

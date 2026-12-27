@@ -1,0 +1,13 @@
+{
+  "requested_model": "gpt-5.4-mini",
+  "provider_label": "OpenAI 官方 · Pro 赠金备用",
+  "endpoint": "https://api.openai.com/v1/chat/completions",
+  "cc_switch_api_mode": "openai-responses",
+  "attempts_per_task_this_batch": 1,
+  "max_turns": 16,
+  "max_tool_calls": 32,
+  "max_completion_tokens_per_request": 2048,
+  "reasoning_effort": "omitted_after_HTTP_400",
+  "started_at": "2026-12-27T10:23:30.736949+00:00",
+  "credential_storage": "process memory only"
+}

@@ -1,4 +1,44 @@
-# NIST SRD 140：来源、许可与分发处理
+# v0.3.0 可再分发材料与许可
+
+新增两项独立上游项目、三份真实观测任务。原始观测与原始说明/许可文件按 CC0-1.0 分发；原创工具、工作区脚本和任务说明采用 Apache-2.0。NIST SRD 140 缓存继续隔离，不进入可再分发包。
+
+## Palmer Penguins（CC0-1.0）
+
+上游：[allisonhorst/palmerpenguins](https://github.com/allisonhorst/palmerpenguins)，固定版本 `8957207b78d6ccd1b4654a9dd9c9041b657478ab`。完整原文许可见 [LICENSE.txt](materials/open/penguins/LICENSE.txt)，[DESCRIPTION](materials/open/penguins/DESCRIPTION)明确声明 `License: CC0`；同时保留 [上游 README](materials/open/penguins/UPSTREAM_README.md)。
+
+归属：Horst AM、Hill AP、Gorman KB；观测由 Kristen Gorman 与 Palmer Station LTER 收集、公开。引用：doi:10.5281/zenodo.3960218。344 行企鹅观测；简化与原始 CSV 是同一批个体，不能算两项独立研究。2007、2008 两个年度任务都属于同一 development 来源组。物种科学名 lookup 从原始 Species 字段提取，不补造观测。
+
+## Portal Project Teaching Database（CC0-1.0）
+
+上游：[weecology/portal-teachingdb](https://github.com/weecology/portal-teachingdb)，固定版本 `132ea3f43e3b6c958f80221329d37e4f7a82f0b7`。完整 CC0 声明见 [LICENSE.txt](materials/open/portal/LICENSE.txt)，数据库范围与引用见 [上游 README](materials/open/portal/UPSTREAM_README.md)。许可使用 CC0 的通用 Work（包括 database）条款；GitHub API 对附有自定义前言的文件返回 NOASSERTION，不替代许可正文。发布者同库 R 数据包 [ratdat DESCRIPTION](https://raw.githubusercontent.com/cran/ratdat/master/DESCRIPTION)也明确声明 `License: CC0`。
+
+归属：Weecology / Portal Project Teaching Database，引用 doi:10.6084/m9.figshare.1314459。保留 35,549 行 surveys 与 54 行 species lookup 原始 CSV 字节。任务选取 1977–1985 年啮齿类观测；整个 Portal 来源组为 heldout。上游已为教学简化真实长期生态观测，本项目不称其为未经整理的野外原始记录。Figshare 元数据接口的 license 字段为空，本项目依据上游完整 CC0 文件与发布者数据包声明，不将空值当作授权。
+
+Portal 字段量纲参照 [Data Carpentry 数据说明](https://datacarpentry.github.io/python-ecology-lesson/02-starting-with-data.html)：hindfoot_length 为毫米，weight 为克；企鹅列名已直接注明 mm/g。这里只链接字段依据，不复制该教学文档到数据包。
+
+## 获取、校验与转换
+
+只读 HTTP 获取固定 commit 的原始文件，完整保留原文许可与说明；`materials/open/retrieve.py` 只在显式执行时获取，普通构建与测试不联网。以下 SHA256 仅用于本轮明确要求的来源校验，未扫描其他目录或 NIST 缓存。
+
+| Source file | Pinned URL | Bytes | SHA256 |
+| --- | --- | ---: | --- |
+| penguins/penguins.csv | [source](https://raw.githubusercontent.com/allisonhorst/palmerpenguins/8957207b78d6ccd1b4654a9dd9c9041b657478ab/inst/extdata/penguins.csv) | 15241 | `f204db2c753b0937caac3cb35258562c14f073e4bbc76be24b4c51ce22767a93` |
+| penguins/penguins_raw.csv | [source](https://raw.githubusercontent.com/allisonhorst/palmerpenguins/8957207b78d6ccd1b4654a9dd9c9041b657478ab/inst/extdata/penguins_raw.csv) | 53098 | `144f623143c9360fd77322a4f86acb06dc198814dbd2669724c63e6457b907bd` |
+| penguins/LICENSE.txt | [source](https://raw.githubusercontent.com/allisonhorst/palmerpenguins/8957207b78d6ccd1b4654a9dd9c9041b657478ab/LICENSE.md) | 6966 | `8e2c443dd9aea6fcd6c293dbf66935bd5ef502fc0ca9b466c773cf9316d5e04c` |
+| penguins/UPSTREAM_README.md | [source](https://raw.githubusercontent.com/allisonhorst/palmerpenguins/8957207b78d6ccd1b4654a9dd9c9041b657478ab/README.md) | 9675 | `30248c3c8c97d7b2f3a4bc361f9209c64ad9c53f47169eb9fbb5c2d00fe5db92` |
+| penguins/DESCRIPTION | [source](https://raw.githubusercontent.com/allisonhorst/palmerpenguins/8957207b78d6ccd1b4654a9dd9c9041b657478ab/DESCRIPTION) | 1454 | `71ffb68cb47285e2ea534da56b2e9af4532148542a063868c38646bd8c990a31` |
+| portal/surveys.csv | [source](https://raw.githubusercontent.com/weecology/portal-teachingdb/132ea3f43e3b6c958f80221329d37e4f7a82f0b7/surveys.csv) | 1021588 | `7b5baeca24912638c595999929bd4d3f76dfd052099986f86406a1ca6d1076f2` |
+| portal/species.csv | [source](https://raw.githubusercontent.com/weecology/portal-teachingdb/132ea3f43e3b6c958f80221329d37e4f7a82f0b7/species.csv) | 1605 | `d47ba851e60683fe6c4da8041476a606ab1b4dfd6eba1026e86e447cc2b65633` |
+| portal/LICENSE.txt | [source](https://raw.githubusercontent.com/weecology/portal-teachingdb/132ea3f43e3b6c958f80221329d37e4f7a82f0b7/LICENSE) | 6765 | `6310324fdf37a8d3849f68f4085e838e2e7725dd650aa8450082946b16182ec8` |
+| portal/UPSTREAM_README.md | [source](https://raw.githubusercontent.com/weecology/portal-teachingdb/132ea3f43e3b6c958f80221329d37e4f7a82f0b7/README.md) | 985 | `600d03dba4c634d0bc94674a108fa6bef8ead01b9ef17e3174416e6a50b2f7a9` |
+
+机器清单：[sources.json](materials/open/sources.json)。每个任务同时携带原文许可和 provenance/source.json。构建校验来源 SHA256、许可与文件白名单，不一致即拒绝。原始 CSV 不添加伪造缺失值或额外噪声；清洗结果与四个脚本修复常量是本项目派生工作。
+
+发布包包含三份任务及上游数据/许可，排除运行目录、凭证、NIST 原始数据与其他项目。两个来源都已查看并用于开发自检，来源级 split 是组织与留出流程验证，不能作为预冻结盲测成绩。
+
+---
+
+# 历史：NIST SRD 140（继续仅本地使用，不再分发）
 
 2026-12-27 修正：旧版将 StRD 标成 NonSRD 的判断错误，现撤回。NIST [StRD 官方首页](https://www.itl.nist.gov/div898/strd/)明确将该集合列为 **NIST Standard Reference Database 140**；不能仅凭研究者为 NIST 员工，就套用非 SRD 的再分发许可。
 

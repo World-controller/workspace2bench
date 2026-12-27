@@ -38,9 +38,21 @@ def main(argv=None):
     p.add_argument("destination")
     p = commands.add_parser("demo")
     p.add_argument("destination", help="new output directory; never overwritten")
-    for action in ("v02-demo", "reproduce-clean"):
+    for action in ("v02-demo", "v03-demo", "reproduce-clean"):
         p = commands.add_parser(action)
         p.add_argument("destination")
+        if action == "reproduce-clean":
+            p.add_argument("--suite", choices=["cc0", "nist"], default="cc0")
+    p = commands.add_parser("agent-run")
+    p.add_argument("bundle")
+    p.add_argument("workspace")
+    p.add_argument("runs")
+    p.add_argument("--provider", choices=["modelscope", "openai"], default="modelscope")
+    p.add_argument("--base-url")
+    p.add_argument("--model", required=True)
+    p.add_argument("--api-key-env")
+    p.add_argument("--max-turns", type=int, default=24)
+    p.add_argument("--max-tool-calls", type=int, default=48)
     p = commands.add_parser("export-dataflow")
     p.add_argument("runs")
     p.add_argument("destination")
@@ -69,9 +81,20 @@ def main(argv=None):
         elif args.action == "v02-demo":
             from .v02 import demo
             result = demo(args.destination)
+        elif args.action == "v03-demo":
+            from .v03 import demo
+            result = demo(args.destination)
         elif args.action == "reproduce-clean":
-            from .v02 import reproduce_clean
+            if args.suite == "nist":
+                from .v02 import reproduce_clean
+            else:
+                from .v03 import reproduce_clean
             result = reproduce_clean(args.destination)
+        elif args.action == "agent-run":
+            from .llm import backend
+            from .harness import run_harness
+            provider = backend(args.provider, args.model, args.base_url, args.api_key_env)
+            result = run_harness(args.bundle, args.workspace, args.runs, provider, args.max_turns, args.max_tool_calls)
         elif args.action == "export-dataflow":
             from .dataflow_export import export_dataflow
             result = export_dataflow(args.runs, args.destination)
@@ -80,8 +103,16 @@ def main(argv=None):
             from .harness import ScriptedPolicy, OpenAICompatible, run_harness
             if bool(args.endpoint) != bool(args.model):
                 raise ValueError("provide both --endpoint and --model")
-            backend = OpenAICompatible(args.endpoint, args.model, os.environ.get(args.api_key_env)) if args.endpoint else ScriptedPolicy()
-            result = run_harness(args.bundle, args.workspace, args.runs, backend)
+            if args.endpoint:
+                provider = OpenAICompatible(args.endpoint, args.model, os.environ.get(args.api_key_env))
+            else:
+                from .core import load_task
+                if load_task(args.bundle).get("workspace_format") == 3:
+                    from .ecology_tools import EcologyPolicy
+                    provider = EcologyPolicy()
+                else:
+                    provider = ScriptedPolicy()
+            result = run_harness(args.bundle, args.workspace, args.runs, provider)
         else:
             output = Path(args.destination)
             if output.exists() or output.is_symlink():
@@ -106,7 +137,7 @@ def main(argv=None):
             from .core import write_json
             write_json(output / "summary.json", result)
         display = result
-        if args.action == "v02-demo":
+        if args.action in ("v02-demo", "v03-demo"):
             display = {"version": result["version"], "tasks": len(result["source_manifest"]),
                        "runs": [{"archive": r["archive"], "mode": r["controlled_mode"],
                                  "role": r["role"], "outcome": r["result"]["outcome"],

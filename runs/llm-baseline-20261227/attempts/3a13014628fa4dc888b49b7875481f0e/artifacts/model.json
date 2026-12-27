@@ -1,0 +1,19 @@
+{
+  "models": {
+    "Adelie": {
+      "kind": "affine",
+      "slope": 31.12956776795535,
+      "intercept": -2112.0946551513425
+    },
+    "Chinstrap": {
+      "kind": "affine",
+      "slope": 27.269674711437567,
+      "intercept": -1553.0839454354677
+    },
+    "Gentoo": {
+      "kind": "affine",
+      "slope": 72.42077674529425,
+      "intercept": -10508.398856325945
+    }
+  }
+}

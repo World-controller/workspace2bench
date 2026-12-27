@@ -7,6 +7,8 @@ import sys
 import tempfile
 from pathlib import Path
 
+from . import __version__
+
 from .core import EnvironmentFault, build, grade, read_json, reset, write_json
 from .dataflow_export import export_dataflow
 from .harness import ScriptedPolicy, run_harness
@@ -79,7 +81,7 @@ def demo(destination):
         if calibrations[name]["cases"] != calibrations[name]["matched"]:
             raise EnvironmentFault("scientific scorer calibration failed")
     exported = export_dataflow(destination / "runs", destination / "dataflow")
-    summary = {"version": "0.2.1", "source_manifest": manifest, "runs": results,
+    summary = {"version": __version__, "source_manifest": manifest, "runs": results,
                "calibration": {k: {"cases": v["cases"], "matched": v["matched"]}
                                for k, v in calibrations.items()}, "dataflow_export": exported,
                "llm_runs": 0, "note": "controlled policies executed real tools; not LLM measurements"}

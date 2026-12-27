@@ -1,0 +1,132 @@
+{
+  "task_id": "cc0-portal-1977-1985",
+  "outcome": "success",
+  "score": 100,
+  "checks": [
+    {
+      "name": "source_faithful_cleaning",
+      "passed": true,
+      "points": 25,
+      "evidence": {
+        "retained_rows": 8920,
+        "raw_rows": 35549
+      }
+    },
+    {
+      "name": "quality_accounting",
+      "passed": true,
+      "points": 10,
+      "evidence": {
+        "raw_rows": 35549,
+        "retained_rows": 8920,
+        "dropped_rows": 26629,
+        "reasons": {
+          "missing_measurement": 1773,
+          "not_target_taxon": 219,
+          "outside_years": 24322,
+          "unknown_taxon": 315
+        }
+      }
+    },
+    {
+      "name": "script_repairs",
+      "passed": true,
+      "points": 15,
+      "evidence": {
+        "JOIN_KEY": "species_id",
+        "MASS_DIVISOR": 1.0,
+        "DROP_MISSING": true,
+        "FIT_MODE": "ols"
+      }
+    },
+    {
+      "name": "per_group_ols",
+      "passed": true,
+      "points": 30,
+      "evidence": {
+        "DM": {
+          "n": 3538,
+          "sse": 129446.74206284354,
+          "reference_sse": 129446.74206284352
+        },
+        "DO": {
+          "n": 782,
+          "sse": 44689.9834310141,
+          "reference_sse": 44689.98343101411
+        },
+        "PF": {
+          "n": 424,
+          "sse": 515.3595329950322,
+          "reference_sse": 515.3595329950322
+        },
+        "OX": {
+          "n": 4,
+          "sse": 16.727272727272716,
+          "reference_sse": 16.727272727272716
+        },
+        "PP": {
+          "n": 190,
+          "sse": 1513.8604627967286,
+          "reference_sse": 1513.8604627967286
+        },
+        "PE": {
+          "n": 273,
+          "sse": 4887.8297141972225,
+          "reference_sse": 4887.8297141972225
+        },
+        "OL": {
+          "n": 482,
+          "sse": 20241.163751498832,
+          "reference_sse": 20241.163751498832
+        },
+        "OT": {
+          "n": 506,
+          "sse": 10437.850257441189,
+          "reference_sse": 10437.850257441189
+        },
+        "RM": {
+          "n": 442,
+          "sse": 2752.751344466459,
+          "reference_sse": 2752.751344466459
+        },
+        "DS": {
+          "n": 1692,
+          "sse": 675564.7754364343,
+          "reference_sse": 675564.7754364343
+        },
+        "NL": {
+          "n": 426,
+          "sse": 561793.4078971259,
+          "reference_sse": 561793.4078971259
+        },
+        "PM": {
+          "n": 148,
+          "sse": 2970.746370692082,
+          "reference_sse": 2970.746370692082
+        },
+        "PH": {
+          "n": 9,
+          "sse": 111.8875,
+          "reference_sse": 111.88749999999999
+        }
+      }
+    },
+    {
+      "name": "prediction_report",
+      "passed": true,
+      "points": 10,
+      "evidence": {
+        "rows": 39,
+        "groups": 13
+      }
+    },
+    {
+      "name": "metric_consistency",
+      "passed": true,
+      "points": 10,
+      "evidence": {
+        "groups": 13
+      }
+    }
+  ]
+}

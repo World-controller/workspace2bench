@@ -1,0 +1,69 @@
+{
+  "models": {
+    "DM": {
+      "kind": "affine",
+      "slope": 1.9388592195411023,
+      "intercept": -27.712710744685097
+    },
+    "DO": {
+      "kind": "affine",
+      "slope": 1.83955856865519,
+      "intercept": -17.03750757868049
+    },
+    "DS": {
+      "kind": "affine",
+      "slope": 5.590589356195915,
+      "intercept": -159.56607600387403
+    },
+    "NL": {
+      "kind": "affine",
+      "slope": 17.183394033899752,
+      "intercept": -395.7549263582864
+    },
+    "OL": {
+      "kind": "affine",
+      "slope": 2.3693807099667588,
+      "intercept": -15.714280837554242
+    },
+    "OT": {
+      "kind": "affine",
+      "slope": 0.7681668145611983,
+      "intercept": 8.169138992066047
+    },
+    "OX": {
+      "kind": "affine",
+      "slope": 0.9090909090909091,
+      "intercept": 3.09090909090909
+    },
+    "PE": {
+      "kind": "affine",
+      "slope": 0.6844382882805375,
+      "intercept": 7.1144243508784015
+    },
+    "PF": {
+      "kind": "affine",
+      "slope": 0.1254755692156643,
+      "intercept": 5.094927083833582
+    },
+    "PH": {
+      "kind": "affine",
+      "slope": 0.5125,
+      "intercept": 16.2875
+    },
+    "PM": {
+      "kind": "affine",
+      "slope": 0.5033980777737564,
+      "intercept": 10.684199943700484
+    },
+    "PP": {
+      "kind": "affine",
+      "slope": 0.8616596848194693,
+      "intercept": -3.332236185916617
+    },
+    "RM": {
+      "kind": "affine",
+      "slope": 0.21893574865553353,
+      "intercept": 6.430653835267479
+    }
+  }
+}

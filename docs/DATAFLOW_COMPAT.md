@@ -1,5 +1,7 @@
 # DataFlow 接口范围
 
+v0.3.0：CC0 多文件任务导出同时保留 `reported_models`、`timing.harness_seconds` 与每个成功 HTTP 请求的 `timing.api_request_seconds`。受控脚本的服务模型集合和 HTTP 计时列表为空，Token 为 null；不能把策略回合数误当作真实 LLM 次数。CC0 观测与 Apache-2.0 脚本/代码片段在 Card 中分别标注许可。含 NIST 的旧导出继续标为不可公开的本地结果。
+
 依据 [OpenDCAI/DataFlow 官方仓库](https://github.com/OpenDCAI/DataFlow)，2026-12-27 查阅了固定版本 [`4fd883e2e72f83d46e33f19b22522509432bf133` 的 storage.py](https://github.com/OpenDCAI/DataFlow/blob/4fd883e2e72f83d46e33f19b22522509432bf133/dataflow/utils/storage.py)。未复制第三方代码；本地适配器为原创实现。
 
 该版本 `FileStorage` 接收 `first_entry_file_name`、`cache_path`、`file_name_prefix`、`cache_type="jsonl"`，并使用 `step().read(output_type="dataframe")` 读取当前步。JSONL 入口最终按行读取 JSON records。DataFlow 不存在覆盖所有算子的单一 Agent 任务 schema，各算子选择自己的输入列。

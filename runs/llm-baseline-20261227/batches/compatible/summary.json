@@ -1,0 +1,69 @@
+{
+  "plan": {
+    "requested_model": "gpt-5.4-mini",
+    "provider_label": "OpenAI 官方 · Pro 赠金备用",
+    "endpoint": "https://api.openai.com/v1/chat/completions",
+    "cc_switch_api_mode": "openai-responses",
+    "attempts_per_task_this_batch": 1,
+    "max_turns": 16,
+    "max_tool_calls": 32,
+    "max_completion_tokens_per_request": 2048,
+    "reasoning_effort": "omitted_after_HTTP_400",
+    "started_at": "2026-12-27T10:23:30.736949+00:00",
+    "credential_storage": "process memory only"
+  },
+  "attempts": [
+    {
+      "task": "penguins-2007",
+      "attempt": 2,
+      "archive": "attempts/3a13014628fa4dc888b49b7875481f0e",
+      "run_id": "3a13014628fa4dc888b49b7875481f0e",
+      "outcome": "agent_error",
+      "score": 0,
+      "model_calls": 7,
+      "tool_calls": 12,
+      "token_usage": 18907,
+      "elapsed_seconds": 15.187628499999999
+    },
+    {
+      "task": "penguins-2008",
+      "attempt": 1,
+      "archive": "attempts/a8a1ec7e9a734aed91ae6ff62b2efa64",
+      "run_id": "a8a1ec7e9a734aed91ae6ff62b2efa64",
+      "outcome": "success",
+      "score": 100,
+      "model_calls": 6,
+      "tool_calls": 14,
+      "token_usage": 14508,
+      "elapsed_seconds": 10.614911124999999
+    },
+    {
+      "task": "portal-1977-1985",
+      "attempt": 1,
+      "archive": "attempts/86d3c41529c24cee8bf81fdbe527c1a6",
+      "run_id": "86d3c41529c24cee8bf81fdbe527c1a6",
+      "outcome": "success",
+      "score": 100,
+      "model_calls": 5,
+      "tool_calls": 12,
+      "token_usage": 12723,
+      "elapsed_seconds": 8.910135083000004
+    }
+  ],
+  "diagnostics": [],
+  "passed": 2,
+  "attempted": 3,
+  "planned_tasks": 3,
+  "dataflow_export": {
+    "records": 3,
+    "groups": {
+      "penguins": "development",
+      "portal": "heldout"
+    },
+    "training_eligible": 1,
+    "roles": {
+      "agent": 3
+    }
+  },
+  "batch_wall_seconds": 35.341680708
+}

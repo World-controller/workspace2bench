@@ -1,0 +1,11 @@
+{
+  "records": 4,
+  "groups": {
+    "penguins": "development",
+    "portal": "heldout"
+  },
+  "training_eligible": 1,
+  "roles": {
+    "agent": 4
+  }
+}

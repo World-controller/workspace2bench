@@ -1,0 +1,11 @@
+{
+  "raw_rows": 35549,
+  "retained_rows": 8920,
+  "dropped_rows": 26629,
+  "reasons": {
+    "missing_measurement": 1773,
+    "not_target_taxon": 219,
+    "outside_years": 24322,
+    "unknown_taxon": 315
+  }
+}

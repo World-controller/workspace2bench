@@ -14,6 +14,8 @@ from w2b.science import fit_nonlinear, prepare_nist, write_report
 from w2b.v02 import calibration, reproduce_clean
 
 
+@unittest.skipUnless((Path(__file__).resolve().parents[1] / "materials/nist/misra1a/source.dat").exists(),
+                     "optional NIST source cache is excluded from redistributable releases")
 class ScientificWorkspaceTests(unittest.TestCase):
     def setUp(self):
         self.temp = tempfile.TemporaryDirectory()

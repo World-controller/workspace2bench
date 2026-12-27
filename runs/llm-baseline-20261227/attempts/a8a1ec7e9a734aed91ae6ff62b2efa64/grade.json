@@ -1,0 +1,79 @@
+{
+  "task_id": "cc0-penguins-2008",
+  "outcome": "success",
+  "score": 100,
+  "checks": [
+    {
+      "name": "source_faithful_cleaning",
+      "passed": true,
+      "points": 25,
+      "evidence": {
+        "retained_rows": 114,
+        "raw_rows": 344
+      }
+    },
+    {
+      "name": "quality_accounting",
+      "passed": true,
+      "points": 10,
+      "evidence": {
+        "raw_rows": 344,
+        "retained_rows": 114,
+        "dropped_rows": 230,
+        "reasons": {
+          "outside_years": 230
+        }
+      }
+    },
+    {
+      "name": "script_repairs",
+      "passed": true,
+      "points": 15,
+      "evidence": {
+        "JOIN_KEY": "species",
+        "MASS_DIVISOR": 1.0,
+        "DROP_MISSING": true,
+        "FIT_MODE": "ols"
+      }
+    },
+    {
+      "name": "per_group_ols",
+      "passed": true,
+      "points": 30,
+      "evidence": {
+        "Adelie": {
+          "n": 50,
+          "sse": 6807802.402130758,
+          "reference_sse": 6807802.402130766
+        },
+        "Gentoo": {
+          "n": 46,
+          "sse": 4294149.296155927,
+          "reference_sse": 4294149.29615593
+        },
+        "Chinstrap": {
+          "n": 18,
+          "sse": 1997531.8873621272,
+          "reference_sse": 1997531.8873621293
+        }
+      }
+    },
+    {
+      "name": "prediction_report",
+      "passed": true,
+      "points": 10,
+      "evidence": {
+        "rows": 9,
+        "groups": 3
+      }
+    },
+    {
+      "name": "metric_consistency",
+      "passed": true,
+      "points": 10,
+      "evidence": {
+        "groups": 3
+      }
+    }
+  ]
+}

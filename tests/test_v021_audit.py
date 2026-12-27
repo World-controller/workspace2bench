@@ -16,6 +16,8 @@ from w2b.release import package
 from w2b.science import prepare_nist
 
 
+@unittest.skipUnless((Path(__file__).resolve().parents[1] / "materials/nist/misra1a/source.dat").exists(),
+                     "optional legacy NIST source cache is not redistributed")
 class V021AuditTests(unittest.TestCase):
     def setUp(self):
         self.temp = tempfile.TemporaryDirectory()

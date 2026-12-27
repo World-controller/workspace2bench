@@ -131,36 +131,80 @@ class ScriptedPolicy:
              "function": {"name": name, "arguments": json.dumps(arguments, allow_nan=False)}}]}, "usage": None}
 
 
+class RejectRedirects(urllib.request.HTTPRedirectHandler):
+    """Credential-bearing model requests must use the configured URL directly."""
+
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        fp.close()
+        raise urllib.error.HTTPError(req.full_url, code, "automatic redirects disabled", headers, None)
+
+
 class OpenAICompatible:
     role, kind = "agent", "openai_compatible_http"
 
-    def __init__(self, endpoint, model_id, api_key=None, timeout=30):
+    def __init__(self, endpoint, model_id, api_key=None, timeout=30,
+                 max_completion_tokens=None, reasoning_effort=None):
         from urllib.parse import urlparse
         parsed = urlparse(endpoint)
         if parsed.scheme not in ("http", "https") or not parsed.netloc or parsed.username or parsed.query:
             raise ValueError("provide a clean full chat-completions endpoint URL without credentials or query")
-        if not isinstance(model_id, str) or not model_id:
+        if not isinstance(model_id, str) or not model_id.strip():
             raise ValueError("model_id required")
+        if max_completion_tokens is not None and (type(max_completion_tokens) is not int or max_completion_tokens < 1):
+            raise ValueError("max_completion_tokens must be a positive integer")
+        if reasoning_effort not in (None, "none", "minimal", "low", "medium", "high", "xhigh"):
+            raise ValueError("unsupported reasoning_effort")
         self.endpoint, self.model_id, self.api_key, self.timeout = endpoint, model_id, api_key, timeout
+        self.request_settings = {}
+        if max_completion_tokens is not None:
+            self.request_settings["max_completion_tokens"] = max_completion_tokens
+        if reasoning_effort is not None:
+            self.request_settings["reasoning_effort"] = reasoning_effort
+        self._opener = urllib.request.build_opener(RejectRedirects())
 
     def complete(self, messages, tools):
         payload = {"model": self.model_id, "messages": messages, "tools": tools, "tool_choice": "auto"}
+        payload.update(self.request_settings)
         headers = {"Content-Type": "application/json"}
         if self.api_key:
             headers["Authorization"] = "Bearer " + self.api_key
         request = urllib.request.Request(self.endpoint, json.dumps(payload).encode(), headers=headers)
+        started = time.monotonic()
         try:
-            with urllib.request.urlopen(request, timeout=self.timeout) as response:
+            with self._opener.open(request, timeout=self.timeout) as response:
                 body = response.read(2_000_001)
             if len(body) > 2_000_000:
                 raise ValueError("provider response too large")
             obj = decode_json(body.decode("utf-8"))
             original = obj["choices"][0]["message"]
+            if not isinstance(original, dict) or original.get("role", "assistant") != "assistant":
+                raise ValueError("provider message must be assistant")
+            if original.get("content") is not None and not isinstance(original["content"], str):
+                raise ValueError("provider content must be text or null")
             # Reasoning/private provider fields are deliberately not captured or exported.
             message = {"role": "assistant", "content": original.get("content")}
+            if original.get("tool_calls") is not None and not isinstance(original["tool_calls"], list):
+                raise ValueError("provider tool_calls must be a list")
             if original.get("tool_calls"):
-                message["tool_calls"] = original["tool_calls"]
-            return {"message": message, "usage": obj.get("usage"), "reported_model": obj.get("model")}
+                calls = []
+                for call in original["tool_calls"]:
+                    if not isinstance(call, dict) or call.get("type") != "function" or not isinstance(call.get("id"), str) or not call["id"]:
+                        raise ValueError("invalid provider tool call")
+                    function = call["function"]
+                    if not isinstance(function, dict) or not isinstance(function.get("name"), str) or not function["name"] or not isinstance(function.get("arguments"), str):
+                        raise ValueError("invalid provider function")
+                    calls.append({"id": call["id"], "type": "function", "function": {
+                        "name": function["name"], "arguments": function["arguments"]}})
+                message["tool_calls"] = calls
+            return {"message": message, "usage": obj.get("usage"),
+                    "reported_model": obj.get("model") if isinstance(obj.get("model"), str) else None,
+                    "request_settings": dict(self.request_settings),
+                    "finish_reason": obj["choices"][0].get("finish_reason"),
+                    "request_seconds": time.monotonic() - started}
+        except urllib.error.HTTPError as exc:
+            if 300 <= exc.code < 400:
+                raise EnvironmentFault("LLM endpoint redirect refused (HTTP " + str(exc.code) + ")") from exc
+            raise EnvironmentFault("LLM endpoint HTTP " + str(exc.code)) from exc
         except (urllib.error.URLError, OSError, ValueError, KeyError, TypeError, IndexError) as exc:
             raise EnvironmentFault("LLM endpoint failed: " + type(exc).__name__) from exc
 
@@ -168,8 +212,8 @@ class OpenAICompatible:
 def run_harness(bundle, workspace, run_root, backend, max_turns=16, max_tool_calls=32):
     bundle, workspace, run_root = Path(bundle), Path(workspace), Path(run_root)
     task = load_task(bundle)
-    if task.get("workspace_format") != 2:
-        raise ValueError("multi-step harness expects a v2 scientific workspace")
+    if task.get("workspace_format") not in (2, 3):
+        raise ValueError("multi-step harness expects a scientific workspace")
     if type(max_turns) is not int or type(max_tool_calls) is not int or min(max_turns, max_tool_calls) < 1:
         raise ValueError("budgets must be positive integers")
     for protected in (bundle.resolve(), workspace.resolve()):
@@ -191,7 +235,7 @@ def run_harness(bundle, workspace, run_root, backend, max_turns=16, max_tool_cal
     archive.mkdir(parents=True)
     shutil.copytree(bundle, archive / "task_snapshot")
     messages = [{"role": "system", "content": "Solve the scientific workspace task with the supplied tools. "
-                 "Read the protocol and observations, fit the model, write output/model.json and make the report. "
+                 "Read the task instructions, inspect the supplied files, and deliver the required output artifacts. "
                  "Use only workspace files; do not try to access evaluation answers. Finish with a short final message."},
                 {"role": "user", "content": (workspace / "README.md").read_text(encoding="utf-8")}]
     meta = {"schema_version": 2, "tool_version": __version__, "run_id": run_id, "task_id": task["task_id"],
@@ -203,19 +247,30 @@ def run_harness(bundle, workspace, run_root, backend, max_turns=16, max_tool_cal
     def emit(event, **fields):
         recorder.emit(event, identity=dict(identity), **fields)
     emit("run_start", metadata=dict(meta), initial_messages=messages[:])
-    tools = Tools(workspace)
+    if task.get("workspace_format") == 3:
+        from .ecology_tools import EcologyTools, TOOL_SCHEMAS as ecology_schemas
+        tools, tool_schemas = EcologyTools(workspace), ecology_schemas
+    else:
+        tools, tool_schemas = Tools(workspace), TOOL_SCHEMAS
     model_calls = tool_calls = policy_violations = 0
     token_counts = []
     seen_ids = set()
     stop = "budget_exceeded"
     failure = None
+    call_started = failed_request_seconds = None
     started = time.monotonic()
     try:
-        read_points(workspace / "input/observations.csv")
+        if task.get("workspace_format") == 3:
+            from .ecology import validate_inputs
+            validate_inputs(workspace)
+        else:
+            read_points(workspace / "input/observations.csv")
         for turn in range(max_turns):
             emit("model_call", messages=messages[:], turn=turn)
             model_calls += 1
-            response = backend.complete(messages, TOOL_SCHEMAS)
+            call_started = time.monotonic()
+            response = backend.complete(messages, tool_schemas)
+            call_started = None
             message = response["message"]
             if message.get("role") != "assistant":
                 raise EnvironmentFault("provider returned an invalid assistant role")
@@ -252,9 +307,11 @@ def run_harness(bundle, workspace, run_root, backend, max_turns=16, max_tool_cal
                                  "content": json.dumps(returned, ensure_ascii=False, allow_nan=False)})
     except EnvironmentFault as exc:
         stop, failure = "environment_error", str(exc)
+        if call_started is not None and backend.role == "agent":
+            failed_request_seconds = time.monotonic() - call_started
     except (AgentFault, KeyError, TypeError, ValueError) as exc:
         stop, failure = "agent_error", str(exc)
-    emit("session_stop", reason=stop, error=failure)
+    emit("session_stop", reason=stop, error=failure, failed_api_request_seconds=failed_request_seconds)
     _no_links(workspace)
     if (workspace / "output").exists():
         shutil.copytree(workspace / "output", archive / "artifacts")

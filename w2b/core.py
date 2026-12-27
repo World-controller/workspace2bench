@@ -113,7 +113,10 @@ def load_task(bundle):
         if not isinstance(task["task_id"], str) or not task["task_id"]:
             raise ValueError("missing task id")
         rules = task["rubric"]
-        if task.get("workspace_format") == 2:
+        if task.get("workspace_format") == 3:
+            from .ecology import validate_rubric
+            validate_rubric(task)
+        elif task.get("workspace_format") == 2:
             from .science import validate_rubric
             validate_rubric(task)
         else:
@@ -148,6 +151,9 @@ def build(material, bundle):
                 "rubric": spec["rubric"]}
     except (OSError, UnicodeError, KeyError, TypeError, ValueError) as exc:
         raise EnvironmentFault("invalid material: " + str(exc)) from exc
+    if spec.get("workspace_format") == 3:
+        from .ecology import build_workspace
+        return build_workspace(material, bundle, spec)
     if spec.get("workspace_format") == 2:
         from .science import build_workspace
         return build_workspace(material, bundle, spec)
@@ -192,7 +198,11 @@ def reset(bundle, workspace):
     """Reset only an explicitly owned workspace. Existing unowned data is refused."""
     bundle, workspace = Path(bundle), Path(workspace)
     task = load_task(bundle)
-    read_points(bundle / ("initial/input/observations.csv" if task.get("workspace_format") == 2 else "initial/input/train.csv"))
+    if task.get("workspace_format") == 3:
+        from .ecology import validate_inputs
+        validate_inputs(bundle / "initial")
+    else:
+        read_points(bundle / ("initial/input/observations.csv" if task.get("workspace_format") == 2 else "initial/input/train.csv"))
     _no_links(workspace)
     bp, wp = bundle.resolve(), workspace.resolve()
     if bp == wp or bp in wp.parents or wp in bp.parents:
@@ -248,6 +258,9 @@ def grade(bundle, artifact):
     """Return agent mistakes as scores, infrastructure/rubric faults as separate outcomes."""
     try:
         task = load_task(bundle)
+        if task.get("workspace_format") == 3:
+            from .ecology import grade_workspace
+            return grade_workspace(bundle, artifact, task)
         if task.get("workspace_format") == 2:
             from .science import grade_workspace
             return grade_workspace(bundle, artifact, task)
@@ -357,7 +370,11 @@ def run(bundle, workspace, run_root, command, role="reference", model_id=None, t
     env["PYTHONPATH"] = code_root + os.pathsep + env.get("PYTHONPATH", "")
     started = time.monotonic()
     try:
-        read_points(workspace / ("input/observations.csv" if task.get("workspace_format") == 2 else "input/train.csv"))
+        if task.get("workspace_format") == 3:
+            from .ecology import validate_inputs
+            validate_inputs(workspace)
+        else:
+            read_points(workspace / ("input/observations.csv" if task.get("workspace_format") == 2 else "input/train.csv"))
         recorder.emit("tool_call", tool="subprocess", arguments={"argv": command, "cwd": str(workspace.resolve())})
         with subprocess.Popen(command, cwd=workspace, env=env,
                               stdout=subprocess.PIPE, stderr=subprocess.PIPE,

@@ -1,0 +1,6 @@
+{
+  "outcome": "environment_error",
+  "score": null,
+  "checks": [],
+  "error": "LLM endpoint HTTP 400"
+}

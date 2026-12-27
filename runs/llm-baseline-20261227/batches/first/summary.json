@@ -1,0 +1,52 @@
+{
+  "plan": {
+    "requested_model": "gpt-5.4-mini",
+    "provider_label": "OpenAI 官方 · Pro 赠金备用",
+    "endpoint": "https://api.openai.com/v1/chat/completions",
+    "cc_switch_api_mode": "openai-responses",
+    "attempts_per_task": 1,
+    "max_turns": 16,
+    "max_tool_calls": 32,
+    "max_completion_tokens_per_request": 2048,
+    "reasoning_effort": "low",
+    "started_at": "2026-12-27T10:22:20.411622+00:00",
+    "credential_storage": "process memory only"
+  },
+  "attempts": [
+    {
+      "task": "penguins-2007",
+      "attempt": 1,
+      "archive": "attempts/3c1e806ae2c74a57971253d26dbc3f7e",
+      "run_id": "3c1e806ae2c74a57971253d26dbc3f7e",
+      "outcome": "environment_error",
+      "score": null,
+      "model_calls": 1,
+      "tool_calls": 0,
+      "token_usage": null,
+      "elapsed_seconds": 2.0376253330000003
+    }
+  ],
+  "diagnostics": [
+    {
+      "error_type": "HTTPError",
+      "http_status": 400,
+      "type": "invalid_request_error",
+      "code": null,
+      "param": "reasoning_effort"
+    }
+  ],
+  "passed": 0,
+  "attempted": 1,
+  "planned_tasks": 3,
+  "dataflow_export": {
+    "records": 1,
+    "groups": {
+      "penguins": "development"
+    },
+    "training_eligible": 0,
+    "roles": {
+      "agent": 1
+    }
+  },
+  "batch_wall_seconds": 2.155719167
+}

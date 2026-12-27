@@ -32,7 +32,13 @@ def export_dataflow(run_root, destination):
                      "verified_success": success,
                      "training_eligible": success and meta["role"] == "agent" and split == "development"
                                           and task["source"].get("redistribution_allowed", True),
-                     "token_usage": meta.get("token_usage"), "checks": meta["result"]["checks"]})
+                     "token_usage": meta.get("token_usage"), "checks": meta["result"]["checks"],
+                     "reported_models": sorted({e["response"]["reported_model"] for e in events
+                         if e["event"] == "model_result" and isinstance(e["response"].get("reported_model"), str)}),
+                     "timing": {"harness_seconds": meta.get("elapsed_seconds"),
+                                "failed_api_request_seconds": events[-3].get("failed_api_request_seconds") if meta.get("execution") == "tool_harness" else None,
+                                "api_request_seconds": [e["response"]["request_seconds"] for e in events
+                                    if e["event"] == "model_result" and "request_seconds" in e["response"]]}})
     destination.mkdir(parents=True)
     def write_rows(filename, subset):
         with (destination / filename).open("x", encoding="utf-8") as stream:
@@ -46,15 +52,25 @@ def export_dataflow(run_root, destination):
                "roles": {role: sum(r["execution_role"] == role for r in rows)
                          for role in sorted({r["execution_role"] for r in rows})}}
     write_json(destination / "summary.json", summary)
-    (destination / "README.md").write_text(
-        "---\nlanguage:\n- en\n- zh\ntask_categories:\n- text-generation\n"
-        "license: other\nlicense_name: source-specific-permission-required\n---\n\n"
-        "# Workspace2Bench scientific tool trajectories\n\n"
+    restricted = any(r["source"].get("redistribution_allowed") is False for r in rows)
+    licenses = sorted({r["source"]["license"] for r in rows})
+    license_header = ("license: other\nlicense_name: source-specific-permission-required\n" if restricted else
+                      "license:\n- apache-2.0\n" + ("- cc0-1.0\n" if "CC0-1.0" in licenses else ""))
+    license_notice = (
         "Original harness/code: Apache-2.0. NIST observations belong to Standard Reference Database 140, "
         "https://www.itl.nist.gov/div898/strd/ . Redistribution permission has not been established; "
         "do not publish NIST source files, copied tasks or these trajectories. "
         "See https://www.nist.gov/open/license and THIRD_PARTY_DATA.md. "
         "This is a local evaluation export, not an openly licensed NIST dataset.\n\n"
+        if restricted else
+        "Original harness, scripts and code excerpts: Apache-2.0. Observation licenses: " + ", ".join(licenses) +
+        ". CC0 observations may be redistributed; retain source URLs, checksums, original license texts and attribution. "
+        "See THIRD_PARTY_DATA.md and each task's provenance/source.json.\n\n")
+    (destination / "README.md").write_text(
+        "---\nlanguage:\n- en\n- zh\ntask_categories:\n- text-generation\n"
+        + license_header + "---\n\n"
+        "# Workspace2Bench scientific tool trajectories\n\n"
+        + license_notice +
         "records.jsonl contains raw_content (string), messages, execution_role, source_group, split, "
         "outcome, score and grading evidence. It is JSON Lines input for DataFlow FileStorage; "
         "use input_key='raw_content' for text operators. There is no universal schema for all DataFlow operators.\n"
@@ -62,8 +78,9 @@ def export_dataflow(run_root, destination):
         "Source-study groups never cross splits. Heldout records are never training-eligible. "
         "Scripted policies are controlled baselines, not LLM runs. A successful baseline is not Agent training data. "
         "Null token usage means unmeasured, not zero. Private reasoning/provider reasoning fields are not exported.\n\n"
-        "The tasks use public classic NIST problems and may occur in model pretraining data. "
-        "A study-level split here is a small workflow-transfer check, not evidence of broad unseen-domain generalization.\n\n"
+        "The tasks use public benchmark observations that may occur in model pretraining data. "
+        "Sources in all declared splits were inspected during development. This group split is a workflow-transfer "
+        "and data-organization check, not a blind or broad unseen-domain evaluation.\n\n"
         "Summary:\n\n```json\n" + json.dumps(summary, indent=2) + "\n```\n", encoding="utf-8")
     return summary
 
