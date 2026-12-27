@@ -1,0 +1,41 @@
+{
+  "outcome": "agent_error",
+  "score": 30,
+  "checks": [
+    {
+      "name": "schema",
+      "passed": true,
+      "points": 20
+    },
+    {
+      "name": "cleaned_observations",
+      "passed": false,
+      "points": 0,
+      "evidence": "independently recomputed from frozen inputs"
+    },
+    {
+      "name": "quality_counts",
+      "passed": true,
+      "points": 10,
+      "evidence": "independently recomputed from frozen inputs"
+    },
+    {
+      "name": "repaired_scripts",
+      "passed": false,
+      "points": 0,
+      "evidence": "independently recomputed from frozen inputs"
+    },
+    {
+      "name": "numerical_model",
+      "passed": false,
+      "points": 0,
+      "evidence": "independently recomputed from frozen inputs"
+    },
+    {
+      "name": "report_and_metrics",
+      "passed": false,
+      "points": 0,
+      "evidence": "independently recomputed from frozen inputs"
+    }
+  ]
+}

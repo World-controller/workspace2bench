@@ -2,5 +2,5 @@
   "python": ">=3.9",
   "runtime_dependencies": [],
   "network_required": false,
-  "tool_version": "0.3.1"
+  "tool_version": "0.4.0"
 }

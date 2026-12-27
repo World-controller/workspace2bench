@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "tool_version": "0.4.0",
+  "task_id": "earthquake-2020-v4",
+  "workspace_format": 4,
+  "scenario": "earthquake",
+  "title": "earthquake-2020 public-domain multi-file analysis",
+  "source_group": "usgs-neic",
+  "split": "heldout",
+  "source": {
+    "kind": "observed_public_usgs",
+    "license": "LicenseRef-USGS-Public-Domain",
+    "redistribution_allowed": true,
+    "license_url": "https://www.usgs.gov/faqs/are-usgs-reportspublications-copyrighted",
+    "url": "https://earthquake.usgs.gov/fdsnws/event/1/query?format=csv&contributor=us&starttime=2020-01-01&endtime=2020-12-31T23:59:59&minmagnitude=6&orderby=time-asc",
+    "sha256": "857d19e9071131949368cea7635e67a0ee118312de7b9e00852c052b3dbe8680",
+    "attribution": "U.S. Geological Survey; NEIC/ComCat and NWIS Water Data for the Nation",
+    "group": "usgs-neic",
+    "transformation": "NWIS daily-value fields normalized to CSV, numbers preserved; earthquake snapshots contain only USGS producers."
+  },
+  "units": {
+    "magnitude": "moment magnitude mww",
+    "depth": "km"
+  },
+  "rubric": {
+    "schema": 1,
+    "relative_tolerance": 1e-07
+  }
+}

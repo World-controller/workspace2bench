@@ -70,10 +70,47 @@ def package_cc0(destination):
             "policy": "Apache-2.0 code and CC0 observations/task packs; no NIST sources or run archives"}
 
 
+def package_v04(destination):
+    """Explicit data allowlist and regenerated nine-task packs; no run trees."""
+    from .core import build
+    from .geophysical import FILES, prepare_materials, source_manifest
+    root = Path(__file__).resolve().parents[1]
+    destination = Path(destination)
+    if destination.exists() or destination.is_symlink():
+        raise EnvironmentFault("release destination already exists")
+    source_manifest()
+    extras = {"V04_REPORT.md", "materials/geophysical/sources.json", "materials/geophysical/retrieve.py"}
+    extras.update("materials/geophysical/" + name for name in FILES)
+    for name in extras:
+        _no_links(root / name)
+        if not (root / name).is_file():
+            raise EnvironmentFault("required v04 release entry missing: " + name)
+    with tempfile.TemporaryDirectory(prefix="w2b-v04-release-") as tmp:
+        tmp = Path(tmp)
+        package_cc0(tmp / "base.zip")
+        manifest = prepare_materials(tmp / "materials")
+        for row in manifest:
+            build(tmp / "materials" / row["material"], tmp / "tasks" / row["material"])
+        destination.parent.mkdir(parents=True, exist_ok=True)
+        with zipfile.ZipFile(tmp / "base.zip") as base, zipfile.ZipFile(destination, "x", zipfile.ZIP_DEFLATED) as out:
+            for name in base.namelist():
+                out.writestr(name, base.read(name))
+            for name in sorted(extras):
+                out.write(root / name, name)
+            for path in sorted((tmp / "tasks").rglob("*")):
+                if path.is_file():
+                    out.write(path, str(path.relative_to(tmp)))
+            count = len(out.namelist())
+    return {"files": count, "tasks": 9, "scenarios": 3,
+            "policy": "Apache-2.0 code, CC0 and USGS public-domain observations; no NIST sources, keys or run archives"}
+
+
 if __name__ == "__main__":
-    if len(sys.argv) == 3 and sys.argv[1] == "--with-cc0":
+    if len(sys.argv) == 3 and sys.argv[1] == "--with-v04":
+        print(package_v04(sys.argv[2]))
+    elif len(sys.argv) == 3 and sys.argv[1] == "--with-cc0":
         print(package_cc0(sys.argv[2]))
     elif len(sys.argv) == 2:
         print(package(sys.argv[1]))
     else:
-        raise SystemExit("usage: python -m w2b.release [--with-cc0] NEW_ZIP_PATH")
+        raise SystemExit("usage: python -m w2b.release [--with-cc0|--with-v04] NEW_ZIP_PATH")

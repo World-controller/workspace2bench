@@ -1,0 +1,4 @@
+# earthquake-2020
+
+Select type=earthquake, magType=mww and the configured year. Use cumulative counts N(M>=threshold), fit log10(N)=slope*M+intercept by unweighted OLS on nonzero thresholds. kind=log10_exceedance uses slope/intercept; equivalent centered_log10 uses slope/x0/y0. Report every threshold count and predicted_count. This is a descriptive magnitude-frequency fit, not a hazard forecast or a claim of catalog completeness. 
+Inspect config.json, data/observations.csv and src/*.py. Repair ONLY declared literal constants using tools, run pipeline.py via run_pipeline. Deliver output/model.json, cleaned.csv, quality.json, metrics.json, report.csv and submitted_src/{clean.py,model.py}. Rubric: schema 20 + faithful cleaned data 30 + quality 10 + repaired scripts 15 + numerical model 15 + report/metrics 10. All checks required for success.

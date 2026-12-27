@@ -1,0 +1,8 @@
+USGS original policy excerpt, retrieved 2026-12-27 via public official page:
+https://www.usgs.gov/faqs/are-usgs-reportspublications-copyrighted
+
+USGS-authored or produced data and information are considered to be in the U.S. public domain and can be freely used without permission. All we ask is that you acknowledge the USGS as the source.
+
+While the content of most USGS webpages is in the U.S. public domain, not all information, illustrations, or photographs on our site are. Some non-USGS photographs, images, and/or graphics that appear on USGS websites are used by the USGS with permission from the copyright holder. These materials are generally marked as being copyrighted. To use these copyrighted materials, you must obtain permission from the copyright holder under the copyright law.
+
+Scope of this snapshot: numerical USGS-origin NEIC event parameters (net/locationSource/magSource all us), and NWIS daily mean discharge collected by agency USGS. No imagery, logos, third-party products, or private data included. This is a public-domain notice, not a new license granted by Workspace2Bench.

@@ -212,7 +212,7 @@ class OpenAICompatible:
 def run_harness(bundle, workspace, run_root, backend, max_turns=16, max_tool_calls=32):
     bundle, workspace, run_root = Path(bundle), Path(workspace), Path(run_root)
     task = load_task(bundle)
-    if task.get("workspace_format") not in (2, 3):
+    if task.get("workspace_format") not in (2, 3, 4):
         raise ValueError("multi-step harness expects a scientific workspace")
     if type(max_turns) is not int or type(max_tool_calls) is not int or min(max_turns, max_tool_calls) < 1:
         raise ValueError("budgets must be positive integers")
@@ -247,7 +247,10 @@ def run_harness(bundle, workspace, run_root, backend, max_turns=16, max_tool_cal
     def emit(event, **fields):
         recorder.emit(event, identity=dict(identity), **fields)
     emit("run_start", metadata=dict(meta), initial_messages=messages[:])
-    if task.get("workspace_format") == 3:
+    if task.get("workspace_format") == 4:
+        from .geophysical_tools import GeophysicalTools, TOOL_SCHEMAS as geophysical_schemas
+        tools, tool_schemas = GeophysicalTools(workspace), geophysical_schemas
+    elif task.get("workspace_format") == 3:
         from .ecology_tools import EcologyTools, TOOL_SCHEMAS as ecology_schemas
         tools, tool_schemas = EcologyTools(workspace), ecology_schemas
     else:
@@ -260,7 +263,10 @@ def run_harness(bundle, workspace, run_root, backend, max_turns=16, max_tool_cal
     call_started = failed_request_seconds = None
     started = time.monotonic()
     try:
-        if task.get("workspace_format") == 3:
+        if task.get("workspace_format") == 4:
+            from .geophysical import validate_inputs
+            validate_inputs(workspace)
+        elif task.get("workspace_format") == 3:
             from .ecology import validate_inputs
             validate_inputs(workspace)
         else:

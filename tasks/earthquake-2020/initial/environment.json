@@ -1,0 +1,5 @@
+{
+  "python": ">=3.9",
+  "runtime_dependencies": [],
+  "network_required": false
+}

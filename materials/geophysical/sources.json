@@ -1,0 +1,54 @@
+{
+  "license": "LicenseRef-USGS-Public-Domain",
+  "redistribution_allowed": true,
+  "policy_url": "https://www.usgs.gov/faqs/are-usgs-reportspublications-copyrighted",
+  "retrieved_at": "2026-12-27T11:18:26.391841+00:00",
+  "attribution": "U.S. Geological Survey; NEIC/ComCat and NWIS Water Data for the Nation",
+  "files": {
+    "river-daily-2020.json": {
+      "url": "https://waterservices.usgs.gov/nwis/dv/?format=json&sites=01646500,09380000,01578310&startDT=2020-01-01&endDT=2020-12-31&parameterCd=00060&siteStatus=all",
+      "bytes": 86866,
+      "sha256": "7fd1310156573c20bfbbc5b81ef421d0947759646d75d26d54dade7571432f30",
+      "upstream_response_sha256": "7fd1310156573c20bfbbc5b81ef421d0947759646d75d26d54dade7571432f30",
+      "upstream_response_bytes": 86866,
+      "excluded_non_usgs_origin_rows": 0,
+      "transformation": "CSV snapshots retain only net/locationSource/magSource=us; numerical values unchanged. Water JSON unchanged."
+    },
+    "earthquakes-2020.csv": {
+      "url": "https://earthquake.usgs.gov/fdsnws/event/1/query?format=csv&contributor=us&starttime=2020-01-01&endtime=2020-12-31T23:59:59&minmagnitude=6&orderby=time-asc",
+      "bytes": 21826,
+      "sha256": "857d19e9071131949368cea7635e67a0ee118312de7b9e00852c052b3dbe8680",
+      "upstream_response_sha256": "27e457f64364b21633ad28e67a9628510604ff95026ecc612058efe262d44111",
+      "upstream_response_bytes": 22240,
+      "excluded_non_usgs_origin_rows": 2,
+      "transformation": "CSV snapshots retain only net/locationSource/magSource=us; numerical values unchanged. Water JSON unchanged."
+    },
+    "earthquakes-2021.csv": {
+      "url": "https://earthquake.usgs.gov/fdsnws/event/1/query?format=csv&contributor=us&starttime=2021-01-01&endtime=2021-12-31T23:59:59&minmagnitude=6&orderby=time-asc",
+      "bytes": 27453,
+      "sha256": "71810c39e6a631386f304650100d4749519cdab4b059901937815a1e412ecc87",
+      "upstream_response_sha256": "575783da0ab7b80e4818b5a23fe1a820b73b124f123fa25ecfeba255826cc5e5",
+      "upstream_response_bytes": 28634,
+      "excluded_non_usgs_origin_rows": 6,
+      "transformation": "CSV snapshots retain only net/locationSource/magSource=us; numerical values unchanged. Water JSON unchanged."
+    },
+    "earthquakes-2022.csv": {
+      "url": "https://earthquake.usgs.gov/fdsnws/event/1/query?format=csv&contributor=us&starttime=2022-01-01&endtime=2022-12-31T23:59:59&minmagnitude=6&orderby=time-asc",
+      "bytes": 23349,
+      "sha256": "6c670d0deb5efcc1eb7401a694618dbda6478065439eb7b0507725bb04eba600",
+      "upstream_response_sha256": "ca2fc20bd4db90eefb83142071bc53f887d88148b6ff7e79666e399b56848bff",
+      "upstream_response_bytes": 23608,
+      "excluded_non_usgs_origin_rows": 1,
+      "transformation": "CSV snapshots retain only net/locationSource/magSource=us; numerical values unchanged. Water JSON unchanged."
+    },
+    "USGS_PUBLIC_DOMAIN.txt": {
+      "url": "https://www.usgs.gov/faqs/are-usgs-reportspublications-copyrighted",
+      "bytes": 1106,
+      "sha256": "dc1a964a98a0ce12a840a2d19e51d013ea2ce72b6207ff38882cc5bbdbecf020",
+      "upstream_response_sha256": null,
+      "upstream_response_bytes": null,
+      "excluded_non_usgs_origin_rows": 0,
+      "transformation": "CSV snapshots retain only net/locationSource/magSource=us; numerical values unchanged. Water JSON unchanged."
+    }
+  }
+}

@@ -7,89 +7,65 @@ language:
 tags:
 - agent
 - evaluation
-- code
+- scientific-computing
 ---
 
-# Workspace2Bench v0.3.1
+# Workspace2Bench v0.4.0
 
-[GitHub 源码](https://github.com/World-controller/workspace2bench) · [魔搭数据集与任务](https://modelscope.cn/datasets/GoAndRun/workspace2bench)
+[GitHub](https://github.com/World-controller/workspace2bench) · [魔搭](https://modelscope.cn/datasets/GoAndRun/workspace2bench)
 
-把真实科学计算材料整理为可重置的多文件 Agent 任务：检查数据与代码、修复清洗/建模逻辑、实际执行脚本、独立复评分，再导出有来源标注的工具轨迹。Python **3.9+**，只需标准库。
+把真实科学观测与多文件分析流程转成可重置 Agent 任务：检查数据/代码、修复声明的处理逻辑、实际执行工作区脚本、独立分项评分、保留成功与失败轨迹，并输出可接 DataFlow 的数据。核心只需 Python **3.9+ 标准库**。
 
-本版包含两项独立 CC0 来源、三份任务和首批真实 `gpt-5.4-mini` 工具轨迹。源码与真实基线均已通过独立审计：本地 142 项测试通过，任务通过 2/3，四次尝试全部保留，累计已报告 46,138 Token。详见 [实跑报告](LLM_BASELINE_REPORT.md)；此前公开版本为 v0.2.1。
+**当前 v0.4.0 为本地候审升级，线上仍为已审 v0.3.1。** 本版九任务、三类场景，新增地震目录统计和河流流量分析；工程基础已独立过审。最新真实双模型18次实跑：gpt-5.4-mini 通过5/9、gpt-5.4-nano通过1/9，保留全部失败，详见 [双模型报告](V04_LLM_COMPARISON_REPORT.md)。该批结果待独立审计，尚未发布；早期工程记录见 [V04_REPORT.md](V04_REPORT.md)，历史v0.3.1四次尝试独立统计。
 
-原创代码、脚本与任务说明采用 [Apache-2.0](LICENSE)，新增原始观测采用 **CC0-1.0**。来源固定 commit、原文许可、归属、URL 和 SHA256 均见 [THIRD_PARTY_DATA.md](THIRD_PARTY_DATA.md) 与 [sources.json](materials/open/sources.json)。受限 NIST SRD 140 原始材料不进入此版可再分发包。
+## 一键离线复现
 
-## 一键运行
-
-进入本目录，使用不存在的结果目录：
+选择不存在的目录或 ZIP：
 
 ```sh
 python3 -m unittest discover -s tests -v
-python3 -m w2b v03-demo runs/my-v03
-python3 -m w2b reproduce-clean runs/my-v03-clean
-python3 -m w2b.release --with-cc0 dist/workspace2bench-0.3.1-cc0.zip
+python3 -m w2b v04-demo runs/my-v04
+python3 -m w2b reproduce-clean runs/my-v04-clean --suite v04
+python3 -m w2b.release --with-v04 dist/my-v04.zip
 ```
 
-原始 CC0 文件随包提供，普通构建/测试/复现不联网。`materials/open/retrieve.py` 是重新获取固定版本的显式工具，拒绝覆盖缓存；通常不需执行。
+发布包直接含 `tasks/任务名/`，可用 `reset` 进入干净工作区；九任务原始来源快照/许可随包提供，普通构建与运行不联网。显式来源获取脚本拒绝覆盖缓存。
 
-`v03-demo` 构建三份任务、重复 reset 并比较全部初始文件、实际执行受控工具策略、运行评分校准和导出 JSONL。每次运行保留 run ID、消息、工具请求/返回、真实 stdout/stderr、产物、任务快照与分项评分。输出目录不会覆盖。
+## 九任务与科学计算场景
 
-`reproduce-clean` 将代码与可再分发材料复制到新的临时目录，以另一 `python -I -S` 进程运行同一全流程；不带 NIST 源缓存或 site packages。这是干净目录自检，不冒称独立人员审计。实跑记录见 [V03_REPORT.md](V03_REPORT.md)。
+| 场景 | 材料变体 | 主要工作 | 来源分组 / split |
+| --- | --- | --- | --- |
+| 生态观测 | penguins-2007、penguins-2008、portal-1977-1985 | taxonomy 关联、缺失/单位清洗、按物种 OLS、预测/残差报告 | penguins / development；portal / heldout |
+| 河流水文 | river-01646500-2020、river-09380000-2020、river-01578310-2020 | 站点与批准标记筛选、cfs→m³/s、日均流量积分、R7 分位数和月度报告 | usgs-nwis / development |
+| 地震目录 | earthquake-2020、earthquake-2021、earthquake-2022 | USGS/mww 事件筛选、累计阈值计数、log10 频度拟合与完整报告 | usgs-neic / heldout |
 
-## 真实材料与任务
+同场景替换年度或站点材料，复用同一框架与场景处理脚本。四个上游观测项目分组不跨 split；九材料不是九个独立研究。所有来源在开发时可见，heldout 是来源分组与导出约束，不是预冻结盲测。
 
-两项独立上游项目，共三份材料：
+原创代码/说明采用 [Apache-2.0](LICENSE)，生态观测为 CC0-1.0，USGS 数值观测按其美国公共领域声明保留原文和归属，不改标 CC0。原文许可、来源 URL、筛选转换、来源 SHA256 见 [THIRD_PARTY_DATA.md](THIRD_PARTY_DATA.md)。NIST SRD 140 原始数据与轨迹继续隔离，不进入包。
 
-| 材料 | 真实来源 | 选择与清洗后观测 | 来源组 / split |
-| --- | --- | ---: | --- |
-| penguins-2007 | Palmer Penguins，344 行原始观测 | 109 | penguins / development |
-| penguins-2008 | 同一 Palmer 来源，换年度材料 | 114 | penguins / development |
-| portal-1977-1985 | Portal Teaching DB，35,549 行观测 + 54 行物种表 | 8,920 | portal / heldout |
+## 工具、评分与等价解
 
-企鹅两个年度不能算两项独立研究。所有同源材料保持在同一 split；导出器拒绝同来源跨组。两项来源均已查看并用于开发，因此 heldout 是留出流程与组织约束，不是预冻结盲测。
+每份初始工作区含配置、数据、独立清洗/建模脚本、pipeline、环境清单、说明与来源。工具提供 list_files/read_json/read_text/read_table/replace_text/run_pipeline；源码修改只允许已声明的少量字面量，其他 AST 必须与模板一致。通过校验后以隔离 Python 真执行脚本。当前衡量有界多文件流程修复与工具使用，不测任意程序合成。
 
-每个任务都有数据、lookup 表、config、两个待修复 Python 模块、pipeline、环境清单、说明与许可来源文件。任务要求正确关联物种、选择年度/类群、丢弃缺失或不正测量、保持毫米/克单位，然后按物种拟合含截距 OLS，交付清洗表、质量统计、模型、残差指标和 min/mid/max 预测报告。
+评分器从冻结的输入独立重算，不导入提交模块。支持 centered 拟合、等价单位表达、清洗/报告行重排；拒绝伪造质量/指标、错误单位或计数、重复行、缺报告、未修复代码、查表模型和非有限值。合理数值误差采用相对容差；所有评分项通过才判 success。环境缺失/评分故障与 Agent 错误分开记录。
 
-本版代码修复范围明确限定为 `JOIN_KEY`、`MASS_DIVISOR`、`DROP_MISSING`、`FIT_MODE` 四个常量及其实际行为。其余可执行 AST 必须与随包脚本一致；允许等价空白/注释，不允许运行任意新增代码。通过校验后，工具确实用隔离 Python 执行这些脚本，而非按标签模拟成功。当前任务不测自由代码合成能力。
+河流日均值代表一天而非点样本，积分用 86400 秒；缺失日不插补。地震拟合只描述本次 USGS/mww 快照的累计计数，不作风险预报或完备性断言。
 
-评分共 100：清洗观测忠实性 25、质量计数 10、脚本修复 15、各物种 OLS 目标 30、预测报告 10、残差指标一致性 10。评分端用冻结的原始输入另行重算，不导入提交的模块。接受 affine/centered 等价模型和清洗行重排序；伪造指标、错误单位、缺报告或未修复代码不能获得成功。权重为本项目规则，不是赛事统一分数。
+reset 仅作用于工具拥有且任务身份匹配的工作区，拒绝符号链接和路径重叠；整个初始树需幂等恢复。轨迹记录工具请求/返回、真实错误、产物与身份；完成态需最终 assistant 消息，导出前逐次验证并重新评分。策略越界即使后来产物正确仍判失败。该有界校验不是通用 OS 安全沙箱，也不提供同权限全记录改写后的来源认证。
 
-## 接真实模型
-
-没有显式执行模型运行器就不请求模型。受控策略全部标记 `scripted_baseline`；首批真实 `gpt-5.4-mini` 实跑已覆盖三份任务，通过 2/3，四次尝试（含一次接口失败）全部保留，详见 [LLM_BASELINE_REPORT.md](LLM_BASELINE_REPORT.md)。本地 mock HTTP 协议测试不计作模型成绩；本批实跑与客户端小增量已通过独立复核。
-
-Key 只从指定环境变量读取，不写进仓库、命令行参数或群消息。魔搭默认读取 `MODELSCOPE_API_TOKEN`；OpenAI-compatible 默认读取 `W2B_API_KEY`。远程端点缺 Key 时在发请求前停止；显式本机服务可无 Key。
-
-先 reset，再使用自己已配置的模型与额度：
+## DataFlow 与批量模型评测
 
 ```sh
-python3 -m w2b reset runs/my-v03/tasks/penguins-2007 runs/my-agent-workspace
-python3 -m w2b agent-run runs/my-v03/tasks/penguins-2007 runs/my-agent-workspace runs/my-agent-runs --provider modelscope --model YOUR_MODEL_ID
+python3 -m w2b dataflow-prepare runs/my-v04/runs runs/my-v04-pipeline
+python3 -m w2b compare-models MY_PLAN.json runs/my-comparison
 ```
 
-魔搭默认 URL 为 `https://api-inference.modelscope.cn/v1/chat/completions`。其他服务使用 `--provider openai --base-url https://YOUR_HOST/v1 --model YOUR_MODEL_ID --api-key-env YOUR_KEY_VARIABLE`。本地服务可将 base URL 指向 `http://127.0.0.1:PORT/v1`。默认最多 24 回合、48 次工具调用，可通过参数调整。
+默认拒绝网络模型配置；未来显式 `--allow-network` 后才可按计划使用 OpenAI-compatible / 魔搭 API。Key 只读指定环境变量，沿用禁止自动重定向的私有客户端。每次重新 reset，完整保留请求失败、Agent 失败及配置缺失；汇总同任务覆盖、通过率、已报告 Token/未知次数和耗时，不把脚本当模型或把未测值补零。
 
-记录请求模型 ID、服务返回模型名（若有）、服务实际报告的 Token、每次成功 HTTP 请求墙钟、完整多轮工具调用与错误。模型服务身份仍是声明；未报告的用量为 `null`。服务故障、超时、限流等保存失败原因，环境/评分故障用 null 分。隐藏推理/provider reasoning 字段不记录。总执行时间包括工具和归档评分，不当作纯模型延迟。
+本轮用真正安装的 `open-dataflow==1.0.13` FileStorage 实测读取→本项目确定性过滤器→官方缓存写出；历史四条真实记录严格只输出一条 development Agent 成功候选，九任务受控轨迹输出零训练候选。完整依赖、协议、计划字段与复现方式见 [DATAFLOW_COMPAT.md](docs/DATAFLOW_COMPAT.md)。这不等于实测上游全部算子/LLMServing 功能。
 
-LLM HTTP 客户端禁止全部自动重定向（包括同源），不向跳转目标发送认证头。3xx 明确记为 null 分环境故障；请直接配置最终服务 URL。使用客户端私有 opener，不改变其他下载器的全局行为。
+## 历史兼容与发布范围
 
-## 证据、重置与导出
+`v03-demo` / 默认 `reproduce-clean` 仍为原三份 CC0 任务；旧合成仿射 `demo` 见 [v0.1 指南](docs/V01_GUIDE.md)。NIST 的 `v02-demo` 需用户自行具备权限和本地缓存，不能据可选旧接口宣称 NIST 可再分发。
 
-reset 只恢复本工具拥有且匹配任务的工作空间，拒绝无归属目录、符号链接与路径重叠。归档放在工作空间之外。工具拒绝父目录穿越；只能在两份声明的脚本中作允许的源替换。脚本进程不继承模型凭证环境。
-
-导出前强制验证起始完整身份、每条事件的角色/后端/模型一致性、工具配对、完整末尾 metrics、完成态 assistant 响应及重新评分。缺失 run.json 的残缺归档显式拒绝，验证完成前不创建导出。它检测局部修改与矛盾证据，不提供同权限全部记录改写后的来源认证。
-
-```sh
-python3 -m w2b export-dataflow runs/my-agent-runs runs/my-agent-dataset
-```
-
-成功和失败记录都保留，列包括 raw_content、messages、来源组/split、角色、评分、服务模型名、Token 与计时。仅来源允许再分发、development、声明为 Agent 且成功的运行能标为训练候选；脚本与 heldout 始终不能。观察数据为 CC0，代码片段与工具实现为 Apache-2.0，保留各自许可与归属。
-
-JSONL/FileStorage 接口说明见 [DATAFLOW_COMPAT.md](docs/DATAFLOW_COMPAT.md)。本机未安装官方 DataFlow/pandas，未声称官方完整流水线通过。当前有界工具校验也不是通用 OS 安全沙箱。
-
-## 可再分发包与历史兼容
-
-`release --with-cc0` 白名单包包含代码、测试、来源许可/校验清单、CC0 数据和重新构建的三份任务包；不复制 runs、凭证或 NIST 源材料。解包即可使用 `tasks/任务名` 调用 reset，无需联网取得 NIST。旧 NIST 测试在未提供该可选缓存时明确 skip，不静默伪造通过；本机完整测试与发布包测试分别报告通过/跳过数。
-
-旧的合成仿射流程仍可用 `python3 -m w2b demo NEW_DIR` 运行；[v0.1 指南](docs/V01_GUIDE.md)保留其契约。`v02-demo` 及 `reproduce-clean --suite nist` 仅用于自行具备相应使用权限和本地 NIST 缓存的旧版验证。历史审计和结果不会自动升级为 v0.3 审计结论。
+`release --with-v04` 仅打包白名单代码、来源/许可与九份重建任务，不复制 runs、密钥、本地配置或历史 NIST 目录。历史真实 LLM 轨迹在已公开 v0.3.1 仓库单独保留；当前代码/任务 ZIP 不附这些重复归档。发布前需独立审计，版本报告中的历史结果不会自动变成新版本模型成绩。

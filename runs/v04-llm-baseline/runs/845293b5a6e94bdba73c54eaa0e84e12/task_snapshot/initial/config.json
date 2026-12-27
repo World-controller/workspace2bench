@@ -1,0 +1,15 @@
+{
+  "id_column": "__row__",
+  "group_column": "species",
+  "taxa_key": "species",
+  "year_column": "year",
+  "x_column": "flipper_length_mm",
+  "y_column": "body_mass_g",
+  "include_taxa": [
+    "Bird"
+  ],
+  "years": [
+    2008,
+    2008
+  ]
+}

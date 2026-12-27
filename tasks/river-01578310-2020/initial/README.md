@@ -1,0 +1,4 @@
+# river-01578310-2020
+
+Select the configured site and year, approved (A) nonnegative daily mean discharge. Convert ft3/s to m3/s using 0.028316846592. Do not interpolate missing dates. A daily mean represents 86400 seconds (not trapezoidal point integration). Report total volume_m3, linearly interpolated R7 p05/p50/p95, peak flow and all peak dates, plus per-month volume and retained-day counts. kind=flow_summary with volume_m3, quantiles_m3s, peak_flow_m3s, peak_dates; equivalent kind=flow_summary_cfs uses volume_cubic_feet, quantiles_cfs, peak_flow_cfs. 
+Inspect config.json, data/observations.csv and src/*.py. Repair ONLY declared literal constants using tools, run pipeline.py via run_pipeline. Deliver output/model.json, cleaned.csv, quality.json, metrics.json, report.csv and submitted_src/{clean.py,model.py}. Rubric: schema 20 + faithful cleaned data 30 + quality 10 + repaired scripts 15 + numerical model 15 + report/metrics 10. All checks required for success.

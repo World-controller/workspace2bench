@@ -113,7 +113,10 @@ def load_task(bundle):
         if not isinstance(task["task_id"], str) or not task["task_id"]:
             raise ValueError("missing task id")
         rules = task["rubric"]
-        if task.get("workspace_format") == 3:
+        if task.get("workspace_format") == 4:
+            from .geophysical import validate_rubric
+            validate_rubric(task)
+        elif task.get("workspace_format") == 3:
             from .ecology import validate_rubric
             validate_rubric(task)
         elif task.get("workspace_format") == 2:
@@ -151,6 +154,9 @@ def build(material, bundle):
                 "rubric": spec["rubric"]}
     except (OSError, UnicodeError, KeyError, TypeError, ValueError) as exc:
         raise EnvironmentFault("invalid material: " + str(exc)) from exc
+    if spec.get("workspace_format") == 4:
+        from .geophysical import build_workspace
+        return build_workspace(material, bundle, spec)
     if spec.get("workspace_format") == 3:
         from .ecology import build_workspace
         return build_workspace(material, bundle, spec)
@@ -198,7 +204,10 @@ def reset(bundle, workspace):
     """Reset only an explicitly owned workspace. Existing unowned data is refused."""
     bundle, workspace = Path(bundle), Path(workspace)
     task = load_task(bundle)
-    if task.get("workspace_format") == 3:
+    if task.get("workspace_format") == 4:
+        from .geophysical import validate_inputs
+        validate_inputs(bundle / "initial")
+    elif task.get("workspace_format") == 3:
         from .ecology import validate_inputs
         validate_inputs(bundle / "initial")
     else:
@@ -258,6 +267,9 @@ def grade(bundle, artifact):
     """Return agent mistakes as scores, infrastructure/rubric faults as separate outcomes."""
     try:
         task = load_task(bundle)
+        if task.get("workspace_format") == 4:
+            from .geophysical import grade_workspace
+            return grade_workspace(bundle, artifact, task)
         if task.get("workspace_format") == 3:
             from .ecology import grade_workspace
             return grade_workspace(bundle, artifact, task)
@@ -370,7 +382,10 @@ def run(bundle, workspace, run_root, command, role="reference", model_id=None, t
     env["PYTHONPATH"] = code_root + os.pathsep + env.get("PYTHONPATH", "")
     started = time.monotonic()
     try:
-        if task.get("workspace_format") == 3:
+        if task.get("workspace_format") == 4:
+            from .geophysical import validate_inputs
+            validate_inputs(workspace)
+        elif task.get("workspace_format") == 3:
             from .ecology import validate_inputs
             validate_inputs(workspace)
         else:

@@ -1,0 +1,250 @@
+{
+  "task_ids": [
+    "earthquake-2020-v4",
+    "earthquake-2021-v4",
+    "earthquake-2022-v4",
+    "cc0-penguins-2007",
+    "cc0-penguins-2008",
+    "cc0-portal-1977-1985",
+    "river-01578310-2020-v4",
+    "river-01646500-2020-v4",
+    "river-09380000-2020-v4"
+  ],
+  "limits": {
+    "repeats": 1,
+    "max_turns": 16,
+    "max_tool_calls": 32
+  },
+  "providers": [
+    {
+      "id": "gpt-5-4-mini",
+      "kind": "openai",
+      "model": "gpt-5.4-mini",
+      "mode": null
+    },
+    {
+      "id": "gpt-5-4-nano",
+      "kind": "openai",
+      "model": "gpt-5.4-nano",
+      "mode": null
+    }
+  ],
+  "attempts": [
+    {
+      "provider": "gpt-5-4-mini",
+      "repeat": 0,
+      "task_id": "earthquake-2020-v4",
+      "run_id": "79919a49931944179fb28a3f1cd4f669",
+      "outcome": "success",
+      "score": 100,
+      "token_usage": 15720,
+      "elapsed_seconds": 15.237554583000001,
+      "normal_model_responses": 6,
+      "remote_request_attempts": 6
+    },
+    {
+      "provider": "gpt-5-4-mini",
+      "repeat": 0,
+      "task_id": "earthquake-2021-v4",
+      "run_id": "9dd25456517c4a469c3ff9130403c660",
+      "outcome": "success",
+      "score": 100,
+      "token_usage": 23855,
+      "elapsed_seconds": 11.156685875,
+      "normal_model_responses": 7,
+      "remote_request_attempts": 7
+    },
+    {
+      "provider": "gpt-5-4-mini",
+      "repeat": 0,
+      "task_id": "earthquake-2022-v4",
+      "run_id": "517d7b1ef16e42e49ba85af12041c7ee",
+      "outcome": "success",
+      "score": 100,
+      "token_usage": 14782,
+      "elapsed_seconds": 8.332625042000004,
+      "normal_model_responses": 5,
+      "remote_request_attempts": 5
+    },
+    {
+      "provider": "gpt-5-4-mini",
+      "repeat": 0,
+      "task_id": "cc0-penguins-2007",
+      "run_id": "423ed42c4f454dd7a602b38881134254",
+      "outcome": "agent_error",
+      "score": 0,
+      "token_usage": 20012,
+      "elapsed_seconds": 13.644352750000003,
+      "normal_model_responses": 7,
+      "remote_request_attempts": 7
+    },
+    {
+      "provider": "gpt-5-4-mini",
+      "repeat": 0,
+      "task_id": "cc0-penguins-2008",
+      "run_id": "2c18f06bb10345f29d4c525ec36b4223",
+      "outcome": "success",
+      "score": 100,
+      "token_usage": 22413,
+      "elapsed_seconds": 18.141264584000005,
+      "normal_model_responses": 9,
+      "remote_request_attempts": 9
+    },
+    {
+      "provider": "gpt-5-4-mini",
+      "repeat": 0,
+      "task_id": "cc0-portal-1977-1985",
+      "run_id": "d8326db73b514e9eb6031a51bb3e2fc5",
+      "outcome": "success",
+      "score": 100,
+      "token_usage": 15790,
+      "elapsed_seconds": 12.914094583000008,
+      "normal_model_responses": 6,
+      "remote_request_attempts": 6
+    },
+    {
+      "provider": "gpt-5-4-mini",
+      "repeat": 0,
+      "task_id": "river-01578310-2020-v4",
+      "run_id": "8d14f18643f44d59a733cded8cc717e5",
+      "outcome": "agent_error",
+      "score": 30,
+      "token_usage": 12675,
+      "elapsed_seconds": 9.541713208000004,
+      "normal_model_responses": 6,
+      "remote_request_attempts": 6
+    },
+    {
+      "provider": "gpt-5-4-mini",
+      "repeat": 0,
+      "task_id": "river-01646500-2020-v4",
+      "run_id": "9816305164c44f2184d9c414c8cf94aa",
+      "outcome": "agent_error",
+      "score": 0,
+      "token_usage": 19596,
+      "elapsed_seconds": 13.693227832999995,
+      "normal_model_responses": 7,
+      "remote_request_attempts": 7
+    },
+    {
+      "provider": "gpt-5-4-mini",
+      "repeat": 0,
+      "task_id": "river-09380000-2020-v4",
+      "run_id": "1199f2e96dec4048917dcf75dcf4bdca",
+      "outcome": "agent_error",
+      "score": 0,
+      "token_usage": 10388,
+      "elapsed_seconds": 8.372744374999996,
+      "normal_model_responses": 5,
+      "remote_request_attempts": 5
+    },
+    {
+      "provider": "gpt-5-4-nano",
+      "repeat": 0,
+      "task_id": "earthquake-2020-v4",
+      "run_id": "25ce032f8c3d48c0815b706282fdbc59",
+      "outcome": "agent_error",
+      "score": 0,
+      "token_usage": 89196,
+      "elapsed_seconds": 40.937257875,
+      "normal_model_responses": 16,
+      "remote_request_attempts": 16
+    },
+    {
+      "provider": "gpt-5-4-nano",
+      "repeat": 0,
+      "task_id": "earthquake-2021-v4",
+      "run_id": "7e464d30da8a479d975af7e0d90fdcd6",
+      "outcome": "agent_error",
+      "score": 0,
+      "token_usage": 79490,
+      "elapsed_seconds": 41.30308520899999,
+      "normal_model_responses": 16,
+      "remote_request_attempts": 16
+    },
+    {
+      "provider": "gpt-5-4-nano",
+      "repeat": 0,
+      "task_id": "earthquake-2022-v4",
+      "run_id": "445c2e7f9680492980498062c370901e",
+      "outcome": "agent_error",
+      "score": 0,
+      "token_usage": 51103,
+      "elapsed_seconds": 30.687462291000003,
+      "normal_model_responses": 11,
+      "remote_request_attempts": 11
+    },
+    {
+      "provider": "gpt-5-4-nano",
+      "repeat": 0,
+      "task_id": "cc0-penguins-2007",
+      "run_id": "645008527e42454c8cd31fd66fc0ff0a",
+      "outcome": "agent_error",
+      "score": 0,
+      "token_usage": 92167,
+      "elapsed_seconds": 42.947079125000016,
+      "normal_model_responses": 16,
+      "remote_request_attempts": 16
+    },
+    {
+      "provider": "gpt-5-4-nano",
+      "repeat": 0,
+      "task_id": "cc0-penguins-2008",
+      "run_id": "845293b5a6e94bdba73c54eaa0e84e12",
+      "outcome": "success",
+      "score": 100,
+      "token_usage": 17215,
+      "elapsed_seconds": 11.663607292000052,
+      "normal_model_responses": 6,
+      "remote_request_attempts": 6
+    },
+    {
+      "provider": "gpt-5-4-nano",
+      "repeat": 0,
+      "task_id": "cc0-portal-1977-1985",
+      "run_id": "fb3c5c0a36c844aab49a3713be25b8b3",
+      "outcome": "agent_error",
+      "score": 0,
+      "token_usage": 40922,
+      "elapsed_seconds": 25.62288966699998,
+      "normal_model_responses": 9,
+      "remote_request_attempts": 9
+    },
+    {
+      "provider": "gpt-5-4-nano",
+      "repeat": 0,
+      "task_id": "river-01578310-2020-v4",
+      "run_id": "446fe877d1864131a08d519b24b854a5",
+      "outcome": "agent_error",
+      "score": 0,
+      "token_usage": 52122,
+      "elapsed_seconds": 27.361930665999978,
+      "normal_model_responses": 14,
+      "remote_request_attempts": 14
+    },
+    {
+      "provider": "gpt-5-4-nano",
+      "repeat": 0,
+      "task_id": "river-01646500-2020-v4",
+      "run_id": "255ec23374954699ac96890081b5d0d8",
+      "outcome": "agent_error",
+      "score": 0,
+      "token_usage": 112528,
+      "elapsed_seconds": 35.086348999999984,
+      "normal_model_responses": 16,
+      "remote_request_attempts": 16
+    },
+    {
+      "provider": "gpt-5-4-nano",
+      "repeat": 0,
+      "task_id": "river-09380000-2020-v4",
+      "run_id": "b2304fd098314fde86da9d6bcd105ff0",
+      "outcome": "agent_error",
+      "score": 0,
+      "token_usage": 63151,
+      "elapsed_seconds": 35.95901720899997,
+      "normal_model_responses": 16,
+      "remote_request_attempts": 16
+    }
+  ]
+}

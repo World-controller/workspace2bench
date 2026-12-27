@@ -1,0 +1,13 @@
+{
+  "records": 18,
+  "groups": {
+    "usgs-nwis": "development",
+    "usgs-neic": "heldout",
+    "penguins": "development",
+    "portal": "heldout"
+  },
+  "training_eligible": 2,
+  "roles": {
+    "agent": 18
+  }
+}

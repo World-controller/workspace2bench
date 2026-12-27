@@ -1,3 +1,35 @@
+# v0.4.0：官方 FileStorage 实测与多轮轨迹筛选
+
+本轮在独立 Python 3.11 环境实际安装 PyPI `open-dataflow==1.0.13`、`pandas==2.3.3`、`numpy==1.26.4`，使用真正的 `dataflow.utils.storage.FileStorage` 读入既有四次真实基线归档的验证导出，再运行本项目原创 `VerifiedTrajectoryFilter.run(storage.step())` 并由官方 Storage 写出 JSONL 缓存。**四条全保留，唯一训练候选输出一条，ID 为 a8a1ec7e9a734aed91ae6ff62b2efa64，Token=14508（整数）**。没有改写/伪造 DataFlow 模块，没有调用 LLM。
+
+这是官方 Storage + 本项目确定性筛选算子的真实接通；未运行上游全部算子或 LLMServing 推理流水线，不宣称完成整个 DataFlow 功能验证。此前“未安装/未实测”描述保留在下文历史记录中，已由上述实测补齐 Storage 范围。
+
+首轮接通暴露 pandas 将可空 Token 整数提升为 float/NaN；适配器现在把整值 float 还原为整数、NaN 还原为未测 null，并在官方缓存写出时使用 nullable Int64，避免把未知用量补零；新增回归覆盖该边界。原始失败导出与日志保留在本地，不覆盖。
+
+## 接口与离线复现
+
+`python3 -m w2b dataflow-prepare RUNS NEW_DIR` 先验证所有归档，再输出完整 `verified/records.jsonl`、按来源 split 的全量文件，以及保守筛选的 `training_candidates.jsonl` 和 `integration.json`。训练候选保留 messages、raw_content 和来源/运行/模型/用量 metadata；仅 verified Agent success + development + 明确允许再分发，脚本与 heldout 不进入。候选标记是本项目字段，不冒充 DataFlow 官方统一 Agent schema。
+
+核心标准库环境不要求 DataFlow。复现官方 Storage 边界可创建独立环境并安装固定的最小依赖集合（不安装 GPU 或完整上游算子依赖）：
+
+```sh
+python3.11 -m venv .venv-dataflow
+.venv-dataflow/bin/python -m pip install --no-deps -r docs/requirements-dataflow-v04.txt
+.venv-dataflow/bin/python -m w2b dataflow-prepare RUNS NEW_DIR --official
+```
+
+缺少官方依赖时显式失败并保留已验证导出，不把契约 double 测试说成官方集成通过。本轮最小环境只用于文件 Storage 与本项目过滤算子；完整上游功能需按其官方依赖另行配置。
+
+## 批量模型评测
+
+`python3 -m w2b compare-models PLAN NEW_DIR` 默认拒绝所有网络模型配置；只有显式 `--allow-network` 才能执行已配置的 OpenAI-compatible / 魔搭模型（Key 仅从指定环境变量读）。本轮只运行 correct / wrong_model 两种受控策略，各九任务、重复两次，共36次；它们不是真模型对比成绩。
+
+计划字段：`tasks`（相对计划文件的 bundle 路径列表）、`providers`、`repeats`（1–2）、`max_turns`（≤20）、`max_tool_calls`（≤48）。provider 采用 `{id, kind:"controlled", mode}`，或 `{id, kind:"modelscope"|"openai", model, base_url?, api_key_env?, max_completion_tokens?, reasoning_effort?}`。临时配置不包含密钥值。每次运行重新 reset，逐次写计划/结果，保留环境与 Agent 失败；配置缺 Key 也记入比较表，不能默默少算。服务模型声明、Token 未测次数、完整覆盖率与累计耗时分别报告；同任务同声明预算不代表服务隐含算力或延迟等成本。
+
+参考：[DataFlow 官方仓库](https://github.com/OpenDCAI/DataFlow)、[Storage 文档](https://opendcai.github.io/DataFlow-Doc/en/guide/first_pipeline/)。
+
+---
+
 # DataFlow 接口范围
 
 v0.3.0：CC0 多文件任务导出同时保留 `reported_models`、`timing.harness_seconds` 与每个成功 HTTP 请求的 `timing.api_request_seconds`。受控脚本的服务模型集合和 HTTP 计时列表为空，Token 为 null；不能把策略回合数误当作真实 LLM 次数。CC0 观测与 Apache-2.0 脚本/代码片段在 Card 中分别标注许可。含 NIST 的旧导出继续标为不可公开的本地结果。

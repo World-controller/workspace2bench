@@ -1,0 +1,6 @@
+{
+  "outcome": "agent_error",
+  "score": 0,
+  "checks": [],
+  "error": "tool budget exceeded"
+}

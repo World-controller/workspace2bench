@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "tool_version": "0.4.0",
+  "task_id": "river-09380000-2020-v4",
+  "workspace_format": 4,
+  "scenario": "river",
+  "title": "river-09380000-2020 public-domain multi-file analysis",
+  "source_group": "usgs-nwis",
+  "split": "development",
+  "source": {
+    "kind": "observed_public_usgs",
+    "license": "LicenseRef-USGS-Public-Domain",
+    "redistribution_allowed": true,
+    "license_url": "https://www.usgs.gov/faqs/are-usgs-reportspublications-copyrighted",
+    "url": "https://waterservices.usgs.gov/nwis/dv/?format=json&sites=01646500,09380000,01578310&startDT=2020-01-01&endDT=2020-12-31&parameterCd=00060&siteStatus=all",
+    "sha256": "7fd1310156573c20bfbbc5b81ef421d0947759646d75d26d54dade7571432f30",
+    "attribution": "U.S. Geological Survey; NEIC/ComCat and NWIS Water Data for the Nation",
+    "group": "usgs-nwis",
+    "transformation": "NWIS daily-value fields normalized to CSV, numbers preserved; earthquake snapshots contain only USGS producers."
+  },
+  "units": {
+    "flow": "m3/s",
+    "volume": "m3"
+  },
+  "rubric": {
+    "schema": 1,
+    "relative_tolerance": 1e-07
+  }
+}

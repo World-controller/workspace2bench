@@ -1,0 +1,652 @@
+{
+  "models": {
+    "gpt-5.4-mini": {
+      "attempts": 9,
+      "passed": 5,
+      "outcomes": {
+        "success": 5,
+        "agent_error": 4
+      },
+      "reported_models": [
+        "gpt-5.4-mini-2026-03-17"
+      ],
+      "usage": {
+        "prompt_tokens": 151359,
+        "completion_tokens": 3872,
+        "total_tokens": 155231,
+        "cached_tokens": 99200,
+        "reasoning_tokens": 0
+      },
+      "unknown_usage_attempts": 0,
+      "request_attempts": 58,
+      "normal_model_responses": 58,
+      "tool_calls": 130,
+      "harness_seconds": 111.03426283300001,
+      "api_seconds": 108.37078970599998,
+      "failed_api_seconds": 0.0,
+      "policy_violating_attempts": 3,
+      "budget_exceeded_attempts": 0,
+      "estimated_list_price_usd": 0.06398325
+    },
+    "gpt-5.4-nano": {
+      "attempts": 9,
+      "passed": 1,
+      "outcomes": {
+        "agent_error": 8,
+        "success": 1
+      },
+      "reported_models": [
+        "gpt-5.4-nano-2026-03-17"
+      ],
+      "usage": {
+        "prompt_tokens": 581813,
+        "completion_tokens": 16081,
+        "total_tokens": 597894,
+        "cached_tokens": 466816,
+        "reasoning_tokens": 0
+      },
+      "unknown_usage_attempts": 0,
+      "request_attempts": 120,
+      "normal_model_responses": 120,
+      "tool_calls": 236,
+      "harness_seconds": 291.56867833399997,
+      "api_seconds": 288.4466318,
+      "failed_api_seconds": 0.0,
+      "policy_violating_attempts": 8,
+      "budget_exceeded_attempts": 4,
+      "estimated_list_price_usd": 0.05243697
+    }
+  },
+  "attempts": [
+    {
+      "provider": "gpt-5-4-mini",
+      "repeat": 0,
+      "task_id": "earthquake-2020-v4",
+      "run_id": "79919a49931944179fb28a3f1cd4f669",
+      "outcome": "success",
+      "score": 100,
+      "token_usage": 15720,
+      "elapsed_seconds": 15.237554583000001,
+      "normal_model_responses": 6,
+      "remote_request_attempts": 6,
+      "requested_model": "gpt-5.4-mini",
+      "tool_calls": 9,
+      "policy_violations": 0,
+      "failed_checks": [],
+      "stop": "completed",
+      "tool_errors": {},
+      "usage": {
+        "prompt_tokens": 15410,
+        "completion_tokens": 310,
+        "total_tokens": 15720,
+        "cached_tokens": 10368,
+        "reasoning_tokens": 0
+      },
+      "api_seconds": 15.029903375000004,
+      "failed_api_seconds": 0,
+      "reported_models": [
+        "gpt-5.4-mini-2026-03-17"
+      ]
+    },
+    {
+      "provider": "gpt-5-4-mini",
+      "repeat": 0,
+      "task_id": "earthquake-2021-v4",
+      "run_id": "9dd25456517c4a469c3ff9130403c660",
+      "outcome": "success",
+      "score": 100,
+      "token_usage": 23855,
+      "elapsed_seconds": 11.156685875,
+      "normal_model_responses": 7,
+      "remote_request_attempts": 7,
+      "requested_model": "gpt-5.4-mini",
+      "tool_calls": 20,
+      "policy_violations": 0,
+      "failed_checks": [],
+      "stop": "completed",
+      "tool_errors": {
+        "tool_error": 2
+      },
+      "usage": {
+        "prompt_tokens": 23313,
+        "completion_tokens": 542,
+        "total_tokens": 23855,
+        "cached_tokens": 17280,
+        "reasoning_tokens": 0
+      },
+      "api_seconds": 10.829789541000004,
+      "failed_api_seconds": 0,
+      "reported_models": [
+        "gpt-5.4-mini-2026-03-17"
+      ]
+    },
+    {
+      "provider": "gpt-5-4-mini",
+      "repeat": 0,
+      "task_id": "earthquake-2022-v4",
+      "run_id": "517d7b1ef16e42e49ba85af12041c7ee",
+      "outcome": "success",
+      "score": 100,
+      "token_usage": 14782,
+      "elapsed_seconds": 8.332625042000004,
+      "normal_model_responses": 5,
+      "remote_request_attempts": 5,
+      "requested_model": "gpt-5.4-mini",
+      "tool_calls": 13,
+      "policy_violations": 0,
+      "failed_checks": [],
+      "stop": "completed",
+      "tool_errors": {
+        "tool_error": 1
+      },
+      "usage": {
+        "prompt_tokens": 14382,
+        "completion_tokens": 400,
+        "total_tokens": 14782,
+        "cached_tokens": 9728,
+        "reasoning_tokens": 0
+      },
+      "api_seconds": 8.003851416999986,
+      "failed_api_seconds": 0,
+      "reported_models": [
+        "gpt-5.4-mini-2026-03-17"
+      ]
+    },
+    {
+      "provider": "gpt-5-4-mini",
+      "repeat": 0,
+      "task_id": "cc0-penguins-2007",
+      "run_id": "423ed42c4f454dd7a602b38881134254",
+      "outcome": "agent_error",
+      "score": 0,
+      "token_usage": 20012,
+      "elapsed_seconds": 13.644352750000003,
+      "normal_model_responses": 7,
+      "remote_request_attempts": 7,
+      "requested_model": "gpt-5.4-mini",
+      "tool_calls": 18,
+      "policy_violations": 2,
+      "failed_checks": [],
+      "stop": "completed",
+      "tool_errors": {
+        "tool_error": 3,
+        "policy_violation": 2
+      },
+      "usage": {
+        "prompt_tokens": 19281,
+        "completion_tokens": 731,
+        "total_tokens": 20012,
+        "cached_tokens": 11136,
+        "reasoning_tokens": 0
+      },
+      "api_seconds": 13.426502458999998,
+      "failed_api_seconds": 0,
+      "reported_models": [
+        "gpt-5.4-mini-2026-03-17"
+      ]
+    },
+    {
+      "provider": "gpt-5-4-mini",
+      "repeat": 0,
+      "task_id": "cc0-penguins-2008",
+      "run_id": "2c18f06bb10345f29d4c525ec36b4223",
+      "outcome": "success",
+      "score": 100,
+      "token_usage": 22413,
+      "elapsed_seconds": 18.141264584000005,
+      "normal_model_responses": 9,
+      "remote_request_attempts": 9,
+      "requested_model": "gpt-5.4-mini",
+      "tool_calls": 13,
+      "policy_violations": 0,
+      "failed_checks": [],
+      "stop": "completed",
+      "tool_errors": {
+        "tool_error": 2
+      },
+      "usage": {
+        "prompt_tokens": 22058,
+        "completion_tokens": 355,
+        "total_tokens": 22413,
+        "cached_tokens": 17792,
+        "reasoning_tokens": 0
+      },
+      "api_seconds": 17.905636956999984,
+      "failed_api_seconds": 0,
+      "reported_models": [
+        "gpt-5.4-mini-2026-03-17"
+      ]
+    },
+    {
+      "provider": "gpt-5-4-mini",
+      "repeat": 0,
+      "task_id": "cc0-portal-1977-1985",
+      "run_id": "d8326db73b514e9eb6031a51bb3e2fc5",
+      "outcome": "success",
+      "score": 100,
+      "token_usage": 15790,
+      "elapsed_seconds": 12.914094583000008,
+      "normal_model_responses": 6,
+      "remote_request_attempts": 6,
+      "requested_model": "gpt-5.4-mini",
+      "tool_calls": 11,
+      "policy_violations": 0,
+      "failed_checks": [],
+      "stop": "completed",
+      "tool_errors": {
+        "tool_error": 1
+      },
+      "usage": {
+        "prompt_tokens": 15449,
+        "completion_tokens": 341,
+        "total_tokens": 15790,
+        "cached_tokens": 10240,
+        "reasoning_tokens": 0
+      },
+      "api_seconds": 12.14082199900001,
+      "failed_api_seconds": 0,
+      "reported_models": [
+        "gpt-5.4-mini-2026-03-17"
+      ]
+    },
+    {
+      "provider": "gpt-5-4-mini",
+      "repeat": 0,
+      "task_id": "river-01578310-2020-v4",
+      "run_id": "8d14f18643f44d59a733cded8cc717e5",
+      "outcome": "agent_error",
+      "score": 30,
+      "token_usage": 12675,
+      "elapsed_seconds": 9.541713208000004,
+      "normal_model_responses": 6,
+      "remote_request_attempts": 6,
+      "requested_model": "gpt-5.4-mini",
+      "tool_calls": 10,
+      "policy_violations": 0,
+      "failed_checks": [
+        "cleaned_observations",
+        "repaired_scripts",
+        "numerical_model",
+        "report_and_metrics"
+      ],
+      "stop": "completed",
+      "tool_errors": {},
+      "usage": {
+        "prompt_tokens": 12473,
+        "completion_tokens": 202,
+        "total_tokens": 12675,
+        "cached_tokens": 8832,
+        "reasoning_tokens": 0
+      },
+      "api_seconds": 9.34107216599999,
+      "failed_api_seconds": 0,
+      "reported_models": [
+        "gpt-5.4-mini-2026-03-17"
+      ]
+    },
+    {
+      "provider": "gpt-5-4-mini",
+      "repeat": 0,
+      "task_id": "river-01646500-2020-v4",
+      "run_id": "9816305164c44f2184d9c414c8cf94aa",
+      "outcome": "agent_error",
+      "score": 0,
+      "token_usage": 19596,
+      "elapsed_seconds": 13.693227832999995,
+      "normal_model_responses": 7,
+      "remote_request_attempts": 7,
+      "requested_model": "gpt-5.4-mini",
+      "tool_calls": 18,
+      "policy_violations": 1,
+      "failed_checks": [],
+      "stop": "completed",
+      "tool_errors": {
+        "policy_violation": 1,
+        "tool_error": 1
+      },
+      "usage": {
+        "prompt_tokens": 19088,
+        "completion_tokens": 508,
+        "total_tokens": 19596,
+        "cached_tokens": 8192,
+        "reasoning_tokens": 0
+      },
+      "api_seconds": 13.518156333999997,
+      "failed_api_seconds": 0,
+      "reported_models": [
+        "gpt-5.4-mini-2026-03-17"
+      ]
+    },
+    {
+      "provider": "gpt-5-4-mini",
+      "repeat": 0,
+      "task_id": "river-09380000-2020-v4",
+      "run_id": "1199f2e96dec4048917dcf75dcf4bdca",
+      "outcome": "agent_error",
+      "score": 0,
+      "token_usage": 10388,
+      "elapsed_seconds": 8.372744374999996,
+      "normal_model_responses": 5,
+      "remote_request_attempts": 5,
+      "requested_model": "gpt-5.4-mini",
+      "tool_calls": 18,
+      "policy_violations": 1,
+      "failed_checks": [],
+      "stop": "completed",
+      "tool_errors": {
+        "policy_violation": 1,
+        "tool_error": 4
+      },
+      "usage": {
+        "prompt_tokens": 9905,
+        "completion_tokens": 483,
+        "total_tokens": 10388,
+        "cached_tokens": 5632,
+        "reasoning_tokens": 0
+      },
+      "api_seconds": 8.175055458000003,
+      "failed_api_seconds": 0,
+      "reported_models": [
+        "gpt-5.4-mini-2026-03-17"
+      ]
+    },
+    {
+      "provider": "gpt-5-4-nano",
+      "repeat": 0,
+      "task_id": "earthquake-2020-v4",
+      "run_id": "25ce032f8c3d48c0815b706282fdbc59",
+      "outcome": "agent_error",
+      "score": 0,
+      "token_usage": 89196,
+      "elapsed_seconds": 40.937257875,
+      "normal_model_responses": 16,
+      "remote_request_attempts": 16,
+      "requested_model": "gpt-5.4-nano",
+      "tool_calls": 32,
+      "policy_violations": 10,
+      "failed_checks": [],
+      "stop": "agent_error",
+      "tool_errors": {
+        "policy_violation": 10
+      },
+      "usage": {
+        "prompt_tokens": 86827,
+        "completion_tokens": 2369,
+        "total_tokens": 89196,
+        "cached_tokens": 72448,
+        "reasoning_tokens": 0
+      },
+      "api_seconds": 40.61581946000001,
+      "failed_api_seconds": 0,
+      "reported_models": [
+        "gpt-5.4-nano-2026-03-17"
+      ]
+    },
+    {
+      "provider": "gpt-5-4-nano",
+      "repeat": 0,
+      "task_id": "earthquake-2021-v4",
+      "run_id": "7e464d30da8a479d975af7e0d90fdcd6",
+      "outcome": "agent_error",
+      "score": 0,
+      "token_usage": 79490,
+      "elapsed_seconds": 41.30308520899999,
+      "normal_model_responses": 16,
+      "remote_request_attempts": 16,
+      "requested_model": "gpt-5.4-nano",
+      "tool_calls": 28,
+      "policy_violations": 11,
+      "failed_checks": [],
+      "stop": "budget_exceeded",
+      "tool_errors": {
+        "policy_violation": 11
+      },
+      "usage": {
+        "prompt_tokens": 77034,
+        "completion_tokens": 2456,
+        "total_tokens": 79490,
+        "cached_tokens": 64256,
+        "reasoning_tokens": 0
+      },
+      "api_seconds": 40.98320291700006,
+      "failed_api_seconds": 0,
+      "reported_models": [
+        "gpt-5.4-nano-2026-03-17"
+      ]
+    },
+    {
+      "provider": "gpt-5-4-nano",
+      "repeat": 0,
+      "task_id": "earthquake-2022-v4",
+      "run_id": "445c2e7f9680492980498062c370901e",
+      "outcome": "agent_error",
+      "score": 0,
+      "token_usage": 51103,
+      "elapsed_seconds": 30.687462291000003,
+      "normal_model_responses": 11,
+      "remote_request_attempts": 11,
+      "requested_model": "gpt-5.4-nano",
+      "tool_calls": 26,
+      "policy_violations": 4,
+      "failed_checks": [],
+      "stop": "completed",
+      "tool_errors": {
+        "tool_error": 2,
+        "policy_violation": 4
+      },
+      "usage": {
+        "prompt_tokens": 48858,
+        "completion_tokens": 2245,
+        "total_tokens": 51103,
+        "cached_tokens": 34816,
+        "reasoning_tokens": 0
+      },
+      "api_seconds": 30.441532832999997,
+      "failed_api_seconds": 0,
+      "reported_models": [
+        "gpt-5.4-nano-2026-03-17"
+      ]
+    },
+    {
+      "provider": "gpt-5-4-nano",
+      "repeat": 0,
+      "task_id": "cc0-penguins-2007",
+      "run_id": "645008527e42454c8cd31fd66fc0ff0a",
+      "outcome": "agent_error",
+      "score": 0,
+      "token_usage": 92167,
+      "elapsed_seconds": 42.947079125000016,
+      "normal_model_responses": 16,
+      "remote_request_attempts": 16,
+      "requested_model": "gpt-5.4-nano",
+      "tool_calls": 24,
+      "policy_violations": 9,
+      "failed_checks": [],
+      "stop": "budget_exceeded",
+      "tool_errors": {
+        "policy_violation": 9
+      },
+      "usage": {
+        "prompt_tokens": 88904,
+        "completion_tokens": 3263,
+        "total_tokens": 92167,
+        "cached_tokens": 74496,
+        "reasoning_tokens": 0
+      },
+      "api_seconds": 42.651682918000006,
+      "failed_api_seconds": 0,
+      "reported_models": [
+        "gpt-5.4-nano-2026-03-17"
+      ]
+    },
+    {
+      "provider": "gpt-5-4-nano",
+      "repeat": 0,
+      "task_id": "cc0-penguins-2008",
+      "run_id": "845293b5a6e94bdba73c54eaa0e84e12",
+      "outcome": "success",
+      "score": 100,
+      "token_usage": 17215,
+      "elapsed_seconds": 11.663607292000052,
+      "normal_model_responses": 6,
+      "remote_request_attempts": 6,
+      "requested_model": "gpt-5.4-nano",
+      "tool_calls": 19,
+      "policy_violations": 0,
+      "failed_checks": [],
+      "stop": "completed",
+      "tool_errors": {},
+      "usage": {
+        "prompt_tokens": 16654,
+        "completion_tokens": 561,
+        "total_tokens": 17215,
+        "cached_tokens": 9088,
+        "reasoning_tokens": 0
+      },
+      "api_seconds": 11.450954709999962,
+      "failed_api_seconds": 0,
+      "reported_models": [
+        "gpt-5.4-nano-2026-03-17"
+      ]
+    },
+    {
+      "provider": "gpt-5-4-nano",
+      "repeat": 0,
+      "task_id": "cc0-portal-1977-1985",
+      "run_id": "fb3c5c0a36c844aab49a3713be25b8b3",
+      "outcome": "agent_error",
+      "score": 0,
+      "token_usage": 40922,
+      "elapsed_seconds": 25.62288966699998,
+      "normal_model_responses": 9,
+      "remote_request_attempts": 9,
+      "requested_model": "gpt-5.4-nano",
+      "tool_calls": 21,
+      "policy_violations": 7,
+      "failed_checks": [],
+      "stop": "completed",
+      "tool_errors": {
+        "tool_error": 2,
+        "policy_violation": 7
+      },
+      "usage": {
+        "prompt_tokens": 39233,
+        "completion_tokens": 1689,
+        "total_tokens": 40922,
+        "cached_tokens": 30080,
+        "reasoning_tokens": 0
+      },
+      "api_seconds": 24.997047001999988,
+      "failed_api_seconds": 0,
+      "reported_models": [
+        "gpt-5.4-nano-2026-03-17"
+      ]
+    },
+    {
+      "provider": "gpt-5-4-nano",
+      "repeat": 0,
+      "task_id": "river-01578310-2020-v4",
+      "run_id": "446fe877d1864131a08d519b24b854a5",
+      "outcome": "agent_error",
+      "score": 0,
+      "token_usage": 52122,
+      "elapsed_seconds": 27.361930665999978,
+      "normal_model_responses": 14,
+      "remote_request_attempts": 14,
+      "requested_model": "gpt-5.4-nano",
+      "tool_calls": 27,
+      "policy_violations": 3,
+      "failed_checks": [],
+      "stop": "completed",
+      "tool_errors": {
+        "policy_violation": 3
+      },
+      "usage": {
+        "prompt_tokens": 51248,
+        "completion_tokens": 874,
+        "total_tokens": 52122,
+        "cached_tokens": 39424,
+        "reasoning_tokens": 0
+      },
+      "api_seconds": 27.059127336000017,
+      "failed_api_seconds": 0,
+      "reported_models": [
+        "gpt-5.4-nano-2026-03-17"
+      ]
+    },
+    {
+      "provider": "gpt-5-4-nano",
+      "repeat": 0,
+      "task_id": "river-01646500-2020-v4",
+      "run_id": "255ec23374954699ac96890081b5d0d8",
+      "outcome": "agent_error",
+      "score": 0,
+      "token_usage": 112528,
+      "elapsed_seconds": 35.086348999999984,
+      "normal_model_responses": 16,
+      "remote_request_attempts": 16,
+      "requested_model": "gpt-5.4-nano",
+      "tool_calls": 31,
+      "policy_violations": 6,
+      "failed_checks": [],
+      "stop": "budget_exceeded",
+      "tool_errors": {
+        "policy_violation": 6,
+        "tool_error": 1
+      },
+      "usage": {
+        "prompt_tokens": 111215,
+        "completion_tokens": 1313,
+        "total_tokens": 112528,
+        "cached_tokens": 92288,
+        "reasoning_tokens": 0
+      },
+      "api_seconds": 34.611672541000075,
+      "failed_api_seconds": 0,
+      "reported_models": [
+        "gpt-5.4-nano-2026-03-17"
+      ]
+    },
+    {
+      "provider": "gpt-5-4-nano",
+      "repeat": 0,
+      "task_id": "river-09380000-2020-v4",
+      "run_id": "b2304fd098314fde86da9d6bcd105ff0",
+      "outcome": "agent_error",
+      "score": 0,
+      "token_usage": 63151,
+      "elapsed_seconds": 35.95901720899997,
+      "normal_model_responses": 16,
+      "remote_request_attempts": 16,
+      "requested_model": "gpt-5.4-nano",
+      "tool_calls": 28,
+      "policy_violations": 6,
+      "failed_checks": [],
+      "stop": "budget_exceeded",
+      "tool_errors": {
+        "policy_violation": 6,
+        "tool_error": 2
+      },
+      "usage": {
+        "prompt_tokens": 61840,
+        "completion_tokens": 1311,
+        "total_tokens": 63151,
+        "cached_tokens": 49920,
+        "reasoning_tokens": 0
+      },
+      "api_seconds": 35.63559208299989,
+      "failed_api_seconds": 0,
+      "reported_models": [
+        "gpt-5.4-nano-2026-03-17"
+      ]
+    }
+  ],
+  "probe_requests": 2,
+  "probe_reported_tokens": 282,
+  "benchmark_reported_tokens": 753125,
+  "older_v031_attempts_included": 0,
+  "driver": {
+    "returncode": 0,
+    "wall_seconds_including_probes": 407.76179083299996
+  }
+}

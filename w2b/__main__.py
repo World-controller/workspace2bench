@@ -38,11 +38,19 @@ def main(argv=None):
     p.add_argument("destination")
     p = commands.add_parser("demo")
     p.add_argument("destination", help="new output directory; never overwritten")
-    for action in ("v02-demo", "v03-demo", "reproduce-clean"):
+    for action in ("v02-demo", "v03-demo", "v04-demo", "reproduce-clean"):
         p = commands.add_parser(action)
         p.add_argument("destination")
         if action == "reproduce-clean":
-            p.add_argument("--suite", choices=["cc0", "nist"], default="cc0")
+            p.add_argument("--suite", choices=["cc0", "nist", "v04"], default="cc0")
+    p = commands.add_parser("compare-models")
+    p.add_argument("plan")
+    p.add_argument("destination")
+    p.add_argument("--allow-network", action="store_true")
+    p = commands.add_parser("dataflow-prepare")
+    p.add_argument("runs")
+    p.add_argument("destination")
+    p.add_argument("--official", action="store_true")
     p = commands.add_parser("agent-run")
     p.add_argument("bundle")
     p.add_argument("workspace")
@@ -84,9 +92,20 @@ def main(argv=None):
         elif args.action == "v03-demo":
             from .v03 import demo
             result = demo(args.destination)
+        elif args.action == "v04-demo":
+            from .v04 import demo
+            result = demo(args.destination)
+        elif args.action == "compare-models":
+            from .benchmark import evaluate
+            result = evaluate(args.plan, args.destination, args.allow_network)
+        elif args.action == "dataflow-prepare":
+            from .dataflow_pipeline import prepare
+            result = prepare(args.runs, args.destination, args.official)
         elif args.action == "reproduce-clean":
             if args.suite == "nist":
                 from .v02 import reproduce_clean
+            elif args.suite == "v04":
+                from .v04 import reproduce_clean
             else:
                 from .v03 import reproduce_clean
             result = reproduce_clean(args.destination)
@@ -107,7 +126,10 @@ def main(argv=None):
                 provider = OpenAICompatible(args.endpoint, args.model, os.environ.get(args.api_key_env))
             else:
                 from .core import load_task
-                if load_task(args.bundle).get("workspace_format") == 3:
+                if load_task(args.bundle).get("workspace_format") == 4:
+                    from .geophysical_tools import GeophysicalPolicy
+                    provider = GeophysicalPolicy()
+                elif load_task(args.bundle).get("workspace_format") == 3:
                     from .ecology_tools import EcologyPolicy
                     provider = EcologyPolicy()
                 else:
@@ -137,7 +159,7 @@ def main(argv=None):
             from .core import write_json
             write_json(output / "summary.json", result)
         display = result
-        if args.action in ("v02-demo", "v03-demo"):
+        if args.action in ("v02-demo", "v03-demo", "v04-demo"):
             display = {"version": result["version"], "tasks": len(result["source_manifest"]),
                        "runs": [{"archive": r["archive"], "mode": r["controlled_mode"],
                                  "role": r["role"], "outcome": r["result"]["outcome"],

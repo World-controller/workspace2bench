@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "tool_version": "0.4.0",
+  "task_id": "cc0-portal-1977-1985",
+  "workspace_format": 3,
+  "title": "CC0 multi-file ecology: portal-1977-1985",
+  "source_group": "portal",
+  "split": "heldout",
+  "source": {
+    "kind": "observed_cc0",
+    "license": "CC0-1.0",
+    "redistribution_allowed": true,
+    "code_license": "Apache-2.0",
+    "task_instructions_license": "Apache-2.0",
+    "repository": "https://github.com/weecology/portal-teachingdb",
+    "commit": "132ea3f43e3b6c958f80221329d37e4f7a82f0b7",
+    "attribution": "Weecology Portal Project Teaching Database; doi:10.6084/m9.figshare.1314459",
+    "files": {
+      "surveys.csv": {
+        "url": "https://raw.githubusercontent.com/weecology/portal-teachingdb/132ea3f43e3b6c958f80221329d37e4f7a82f0b7/surveys.csv",
+        "bytes": 1021588,
+        "sha256": "7b5baeca24912638c595999929bd4d3f76dfd052099986f86406a1ca6d1076f2"
+      },
+      "species.csv": {
+        "url": "https://raw.githubusercontent.com/weecology/portal-teachingdb/132ea3f43e3b6c958f80221329d37e4f7a82f0b7/species.csv",
+        "bytes": 1605,
+        "sha256": "d47ba851e60683fe6c4da8041476a606ab1b4dfd6eba1026e86e447cc2b65633"
+      },
+      "LICENSE.txt": {
+        "url": "https://raw.githubusercontent.com/weecology/portal-teachingdb/132ea3f43e3b6c958f80221329d37e4f7a82f0b7/LICENSE",
+        "bytes": 6765,
+        "sha256": "6310324fdf37a8d3849f68f4085e838e2e7725dd650aa8450082946b16182ec8"
+      },
+      "UPSTREAM_README.md": {
+        "url": "https://raw.githubusercontent.com/weecology/portal-teachingdb/132ea3f43e3b6c958f80221329d37e4f7a82f0b7/README.md",
+        "bytes": 985,
+        "sha256": "600d03dba4c634d0bc94674a108fa6bef8ead01b9ef17e3174416e6a50b2f7a9"
+      }
+    },
+    "transformation": "Original observation bytes retained; penguin taxonomy derived from raw Species field; original pipeline and selection protocol added."
+  },
+  "units": {
+    "x": "mm",
+    "y": "g"
+  },
+  "rubric": {
+    "schema": 1,
+    "relative_tolerance": 1e-07
+  }
+}

@@ -1,3 +1,27 @@
+# v0.4.0 新增：USGS 地震目录与河流日均流量（U.S. Public Domain）
+
+新增两类独立科学计算场景：USGS NEIC 地震参数（2020/2021/2022 三个年度）与 USGS NWIS 三个河流站点的 2020 年日均流量。连同下文生态任务，合计九份材料、三类场景。独立上游观测项目分组为 `penguins`、`portal`、`usgs-nwis`、`usgs-neic`；同项目所有变体不跨 split。它们不是九项独立研究，也不是九个独立数据提供机构。
+
+原文公共领域声明摘录及例外原文保存于 [USGS_PUBLIC_DOMAIN.txt](materials/geophysical/USGS_PUBLIC_DOMAIN.txt)，来源：[USGS 官方版权 FAQ](https://www.usgs.gov/faqs/are-usgs-reportspublications-copyrighted)。USGS 自行制作的数据可自由使用并应标注 USGS 来源；该声明不覆盖其网站转载的第三方版权材料。本项目不复制图片、标识或第三方地震产品。数据使用标识 `LicenseRef-USGS-Public-Domain`，不把公共领域声明改称 CC0 许可证；代码和派生脚本仍为 Apache-2.0。
+
+NEIC API 的 `contributor=us` 查询仍含其他来源记录，获取脚本只保留 `net`、`locationSource`、`magSource` 三列都为 `us` 的 USGS 观测参数；保存 CSV 选择结果，数值不变。清单同时保留筛选前响应 SHA256、字节数与排除行数；未把原始混合来源响应打进发布包。任务再只用 earthquake/mww 记录拟合描述性累计计数，不作灾害预报或目录完整性断言。
+
+NWIS 来源仅选 agencyCode=USGS、parameterCd=00060、ft3/s 单位的三站日均值。原始 JSON 响应原样保留；任务将 date/value/qualifier/site 字段展开成 CSV，保留数值。仅使用批准标记 A、非负日均流量，按 0.028316846592 换成 m³/s；每日代表 86400 秒，不把日均值误当作点采样做梯形积分，不插补缺失日。分位数采用线性 R7。站点为 `01646500`、`09380000`、`01578310`。
+
+来源为 2026-12-27 获取的固定本地快照，API 上游可能修订；普通构建严格校验以下 SHA256，不联网。显式重新获取会拒绝覆盖已有快照，不能把可变 API 重新下载视作相同字节版本。原始来源与导出任务不含 NIST 数据。
+
+| 文件 | 原始 URL | 快照字节 | SHA256 | 筛除非 USGS 行 |
+| --- | --- | ---: | --- | ---: |
+| USGS_PUBLIC_DOMAIN.txt | [source](https://www.usgs.gov/faqs/are-usgs-reportspublications-copyrighted) | 1106 | `dc1a964a98a0ce12a840a2d19e51d013ea2ce72b6207ff38882cc5bbdbecf020` | 0 |
+| earthquakes-2020.csv | [source](https://earthquake.usgs.gov/fdsnws/event/1/query?format=csv&contributor=us&starttime=2020-01-01&endtime=2020-12-31T23:59:59&minmagnitude=6&orderby=time-asc) | 21826 | `857d19e9071131949368cea7635e67a0ee118312de7b9e00852c052b3dbe8680` | 2 |
+| earthquakes-2021.csv | [source](https://earthquake.usgs.gov/fdsnws/event/1/query?format=csv&contributor=us&starttime=2021-01-01&endtime=2021-12-31T23:59:59&minmagnitude=6&orderby=time-asc) | 27453 | `71810c39e6a631386f304650100d4749519cdab4b059901937815a1e412ecc87` | 6 |
+| earthquakes-2022.csv | [source](https://earthquake.usgs.gov/fdsnws/event/1/query?format=csv&contributor=us&starttime=2022-01-01&endtime=2022-12-31T23:59:59&minmagnitude=6&orderby=time-asc) | 23349 | `6c670d0deb5efcc1eb7401a694618dbda6478065439eb7b0507725bb04eba600` | 1 |
+| river-daily-2020.json | [source](https://waterservices.usgs.gov/nwis/dv/?format=json&sites=01646500,09380000,01578310&startDT=2020-01-01&endDT=2020-12-31&parameterCd=00060&siteStatus=all) | 86866 | `7fd1310156573c20bfbbc5b81ef421d0947759646d75d26d54dade7571432f30` | 0 |
+
+完整机器清单：[sources.json](materials/geophysical/sources.json)。声明文件除所标识的官方原文外，还包含本项目的来源范围说明。
+
+---
+
 # v0.3.0 可再分发材料与许可
 
 新增两项独立上游项目、三份真实观测任务。原始观测与原始说明/许可文件按 CC0-1.0 分发；原创工具、工作区脚本和任务说明采用 Apache-2.0。NIST SRD 140 缓存继续隔离，不进入可再分发包。

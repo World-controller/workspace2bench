@@ -66,6 +66,10 @@ def export_dataflow(run_root, destination):
         "Original harness, scripts and code excerpts: Apache-2.0. Observation licenses: " + ", ".join(licenses) +
         ". CC0 observations may be redistributed; retain source URLs, checksums, original license texts and attribution. "
         "See THIRD_PARTY_DATA.md and each task's provenance/source.json.\n\n")
+    if "LicenseRef-USGS-Public-Domain" in licenses:
+        license_header = "license: other\nlicense_name: apache-2.0-code-cc0-and-usgs-public-domain-observations\n"
+        license_notice += ("USGS observations are U.S. Government public-domain data, not relicensed as CC0; "
+                           "retain the original USGS notice and source-producer restrictions.\n\n")
     (destination / "README.md").write_text(
         "---\nlanguage:\n- en\n- zh\ntask_categories:\n- text-generation\n"
         + license_header + "---\n\n"

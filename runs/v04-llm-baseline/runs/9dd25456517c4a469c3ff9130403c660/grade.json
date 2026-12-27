@@ -1,0 +1,41 @@
+{
+  "outcome": "success",
+  "score": 100,
+  "checks": [
+    {
+      "name": "schema",
+      "passed": true,
+      "points": 20
+    },
+    {
+      "name": "cleaned_observations",
+      "passed": true,
+      "points": 30,
+      "evidence": "independently recomputed from frozen inputs"
+    },
+    {
+      "name": "quality_counts",
+      "passed": true,
+      "points": 10,
+      "evidence": "independently recomputed from frozen inputs"
+    },
+    {
+      "name": "repaired_scripts",
+      "passed": true,
+      "points": 15,
+      "evidence": "independently recomputed from frozen inputs"
+    },
+    {
+      "name": "numerical_model",
+      "passed": true,
+      "points": 15,
+      "evidence": "independently recomputed from frozen inputs"
+    },
+    {
+      "name": "report_and_metrics",
+      "passed": true,
+      "points": 10,
+      "evidence": "independently recomputed from frozen inputs"
+    }
+  ]
+}

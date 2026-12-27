@@ -1,0 +1,11 @@
+{
+  "kind": "observed_public_usgs",
+  "license": "LicenseRef-USGS-Public-Domain",
+  "redistribution_allowed": true,
+  "license_url": "https://www.usgs.gov/faqs/are-usgs-reportspublications-copyrighted",
+  "url": "https://earthquake.usgs.gov/fdsnws/event/1/query?format=csv&contributor=us&starttime=2022-01-01&endtime=2022-12-31T23:59:59&minmagnitude=6&orderby=time-asc",
+  "sha256": "6c670d0deb5efcc1eb7401a694618dbda6478065439eb7b0507725bb04eba600",
+  "attribution": "U.S. Geological Survey; NEIC/ComCat and NWIS Water Data for the Nation",
+  "group": "usgs-neic",
+  "transformation": "NWIS daily-value fields normalized to CSV, numbers preserved; earthquake snapshots contain only USGS producers."
+}

@@ -1,5 +1,0 @@
-# Small CC0 fixtures and trajectories are stored directly for stdlib-only reproduction.
-* text=auto
-*.csv -filter diff merge text
-*.json -filter diff merge text
-*.jsonl -filter diff merge text

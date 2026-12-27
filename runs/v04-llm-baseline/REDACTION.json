@@ -1,0 +1,15 @@
+{
+  "changed_files": [
+    "runs/v04-llm-baseline/runs/9dd25456517c4a469c3ff9130403c660/trace.jsonl",
+    "runs/v04-llm-baseline/runs/9dd25456517c4a469c3ff9130403c660/run.json",
+    "runs/v04-llm-baseline/runs/517d7b1ef16e42e49ba85af12041c7ee/trace.jsonl",
+    "runs/v04-llm-baseline/runs/517d7b1ef16e42e49ba85af12041c7ee/run.json",
+    "runs/v04-llm-baseline/runs/1199f2e96dec4048917dcf75dcf4bdca/trace.jsonl",
+    "runs/v04-llm-baseline/runs/1199f2e96dec4048917dcf75dcf4bdca/run.json",
+    "runs/v04-llm-baseline/runs/fb3c5c0a36c844aab49a3713be25b8b3/trace.jsonl",
+    "runs/v04-llm-baseline/runs/fb3c5c0a36c844aab49a3713be25b8b3/run.json"
+  ],
+  "rule": "Only local project/home path prefixes are replaced with <PROJECT>/<HOME> in portable copies. Raw local evidence remains unmodified.",
+  "unchanged": "run IDs, task snapshots, numerical artifacts, outcomes, scores, tool linkage, model declarations, token usage and timings",
+  "private_driver_and_credential_store_included": false
+}

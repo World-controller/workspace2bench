@@ -1,0 +1,55 @@
+{
+  "comparison": [
+    {
+      "provider": "gpt-5-4-mini",
+      "kind": "openai",
+      "model": "gpt-5.4-mini",
+      "expected_attempts": 9,
+      "attempts": 9,
+      "successes": 5,
+      "task_coverage": 9,
+      "pass_rate": 0.5555555555555556,
+      "outcomes": {
+        "agent_error": 4,
+        "success": 5
+      },
+      "reported_tokens": 155231,
+      "unknown_usage_attempts": 0,
+      "harness_seconds": 111.03426283300001
+    },
+    {
+      "provider": "gpt-5-4-nano",
+      "kind": "openai",
+      "model": "gpt-5.4-nano",
+      "expected_attempts": 9,
+      "attempts": 9,
+      "successes": 1,
+      "task_coverage": 9,
+      "pass_rate": 0.1111111111111111,
+      "outcomes": {
+        "agent_error": 8,
+        "success": 1
+      },
+      "reported_tokens": 597894,
+      "unknown_usage_attempts": 0,
+      "harness_seconds": 291.56867833399997
+    }
+  ],
+  "dataflow": {
+    "records": 18,
+    "groups": {
+      "usgs-nwis": "development",
+      "usgs-neic": "heldout",
+      "penguins": "development",
+      "portal": "heldout"
+    },
+    "training_eligible": 2,
+    "roles": {
+      "agent": 18
+    }
+  },
+  "real_llm_attempts": 18,
+  "remote_request_attempts": 178,
+  "controlled_results_are_not_model_comparison": false,
+  "comparison_scope": "same tasks and declared budgets; API latency/hidden compute are not equalized"
+}

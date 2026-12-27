@@ -1,0 +1,15 @@
+{
+  "id_column": "record_id",
+  "group_column": "species_id",
+  "taxa_key": "species_id",
+  "year_column": "year",
+  "x_column": "hindfoot_length",
+  "y_column": "weight",
+  "include_taxa": [
+    "Rodent"
+  ],
+  "years": [
+    1977,
+    1985
+  ]
+}

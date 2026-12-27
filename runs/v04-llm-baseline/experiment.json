@@ -1,0 +1,17 @@
+{
+  "started_at": "2026-12-27T11:48:02.741787+00:00",
+  "models": [
+    "gpt-5.4-mini",
+    "gpt-5.4-nano"
+  ],
+  "endpoint": "https://api.openai.com/v1/chat/completions",
+  "probe_count": 2,
+  "benchmark_attempts_planned": 18,
+  "temperature": "provider default",
+  "max_turns": 16,
+  "max_tool_calls": 32,
+  "max_completion_tokens": 2048,
+  "reasoning_effort": "omitted",
+  "automatic_retries": 0,
+  "previous_v031_attempts_included": 0
+}
