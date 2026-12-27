@@ -16,7 +16,7 @@ tags:
 
 把真实科学观测与多文件分析流程转成可重置 Agent 任务：检查数据/代码、修复声明的处理逻辑、实际执行工作区脚本、独立分项评分、保留成功与失败轨迹，并输出可接 DataFlow 的数据。核心只需 Python **3.9+ 标准库**。
 
-**当前 v0.4.0 为本地候审升级，线上仍为已审 v0.3.1。** 本版九任务、三类场景，新增地震目录统计和河流流量分析；工程基础已独立过审。最新真实双模型18次实跑：gpt-5.4-mini 通过5/9、gpt-5.4-nano通过1/9，保留全部失败，详见 [双模型报告](V04_LLM_COMPARISON_REPORT.md)。该批结果待独立审计，尚未发布；早期工程记录见 [V04_REPORT.md](V04_REPORT.md)，历史v0.3.1四次尝试独立统计。
+**v0.4.0 已完成工程与真实基线的交叉核验，并在 GitHub、魔搭同步开源。** 本版包含九任务、三类场景，覆盖生态观测、河流水文和地震目录。真实双模型各跑九题一次：`gpt-5.4-mini` 通过 5/9，`gpt-5.4-nano` 通过 1/9；18 次尝试及全部失败完整保留，详见[双模型报告](V04_LLM_COMPARISON_REPORT.md)。工程记录见 [V04_REPORT.md](V04_REPORT.md)；报告保留生成时的阶段记录，当前发布状态以本页和 Git 提交为准。历史 v0.3.1 四次尝试单独统计。
 
 ## 一键离线复现
 
@@ -60,12 +60,18 @@ python3 -m w2b dataflow-prepare runs/my-v04/runs runs/my-v04-pipeline
 python3 -m w2b compare-models MY_PLAN.json runs/my-comparison
 ```
 
-默认拒绝网络模型配置；未来显式 `--allow-network` 后才可按计划使用 OpenAI-compatible / 魔搭 API。Key 只读指定环境变量，沿用禁止自动重定向的私有客户端。每次重新 reset，完整保留请求失败、Agent 失败及配置缺失；汇总同任务覆盖、通过率、已报告 Token/未知次数和耗时，不把脚本当模型或把未测值补零。
+默认拒绝网络模型配置；显式 `--allow-network` 后才可按计划使用 OpenAI-compatible / 魔搭 API。Key 只读指定环境变量，沿用禁止自动重定向的私有客户端。每次重新 reset，完整保留请求失败、Agent 失败及配置缺失；汇总同任务覆盖、通过率、已报告 Token/未知次数和耗时，不把脚本当模型或把未测值补零。
 
-本轮用真正安装的 `open-dataflow==1.0.13` FileStorage 实测读取→本项目确定性过滤器→官方缓存写出；历史四条真实记录严格只输出一条 development Agent 成功候选，九任务受控轨迹输出零训练候选。完整依赖、协议、计划字段与复现方式见 [DATAFLOW_COMPAT.md](docs/DATAFLOW_COMPAT.md)。这不等于实测上游全部算子/LLMServing 功能。
+本轮用实际安装的 `open-dataflow==1.0.13` FileStorage 实测读取→本项目确定性过滤器→官方缓存写出。公开的 18 条真实运行记录严格筛出 2 条 development Agent 成功训练候选，均来自 penguins-2008，分别对应两个被测模型；12 条失败和 4 条 heldout 成功均不进入训练候选。完整记录与过滤结果见 [DataFlow 导出](runs/v04-llm-baseline/dataflow/README.md)及[双模型报告](V04_LLM_COMPARISON_REPORT.md)。历史 v0.3.1 四次尝试与九任务受控轨迹的验证单独统计，不与本轮混算。完整依赖、协议与复现方式见 [DATAFLOW_COMPAT.md](docs/DATAFLOW_COMPAT.md)；实测范围为上述 Storage 与过滤组合。
+
+## 开发辅助与透明披露
+
+陈龙武以个人身份参赛，负责目标与方向决策、执行授权和发布确认。代码实现、测试编写、文档整理及交叉核验主要由 Codex 编程 Agent 与分工协作的 AI Agent 完成，本项目的开发过程高度依赖 AI。本文及阶段报告中的独立审计指不同分工 Agent 的交叉核验，结合实际执行的测试、回放与复评分，不代表人工逐行审核。
+
+开发辅助工具与被测模型分开标注：`gpt-5.4-mini`、`gpt-5.4-nano` 是本轮真实 Agent 基线的评测对象，其返回版本和用量见运行记录。开发端具体模型版本未完整留存，不推测版本或代码生成比例。受控脚本轨迹始终保留来源标签，不计作真实 LLM 实跑。
 
 ## 历史兼容与发布范围
 
 `v03-demo` / 默认 `reproduce-clean` 仍为原三份 CC0 任务；旧合成仿射 `demo` 见 [v0.1 指南](docs/V01_GUIDE.md)。NIST 的 `v02-demo` 需用户自行具备权限和本地缓存，不能据可选旧接口宣称 NIST 可再分发。
 
-`release --with-v04` 仅打包白名单代码、来源/许可与九份重建任务，不复制 runs、密钥、本地配置或历史 NIST 目录。历史真实 LLM 轨迹在已公开 v0.3.1 仓库单独保留；当前代码/任务 ZIP 不附这些重复归档。发布前需独立审计，版本报告中的历史结果不会自动变成新版本模型成绩。
+`release --with-v04` 生成的基础代码/任务包只包含白名单代码、来源/许可与九份重建任务，不自动复制 runs、密钥、本地配置或历史 NIST 目录。本次已过审的真实基线发布另外包含 `runs/v04-llm-baseline/` 下的 18 次尝试及 DataFlow 导出。旧 v0.3.1 轨迹与相应报告保留在 Git 历史，不占用当前文件树；历史结果不会自动变成新版本模型成绩。当前 README 是发布后的说明修订，既有代码、数据、轨迹和已审 ZIP 保持原样。
