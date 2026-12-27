@@ -1,0 +1,16 @@
+[
+  {"id":"correct", "expected_outcome":"success", "expected_score":100,
+   "model":{"kind":"affine", "slope":0.075, "intercept":-0.3}},
+  {"id":"equivalent-centered", "expected_outcome":"success", "expected_score":100,
+   "model":{"kind":"centered", "slope":0.075, "x0":20, "y0":1.2}},
+  {"id":"equivalent-polynomial", "expected_outcome":"success", "expected_score":100,
+   "model":{"kind":"polynomial", "coefficients":[-0.3,0.075,0]}},
+  {"id":"wrong-offset", "expected_outcome":"agent_error", "expected_score":40,
+   "model":{"kind":"affine", "slope":0.075, "intercept":2.0}},
+  {"id":"wrong-sign", "expected_outcome":"agent_error", "expected_score":20,
+   "model":{"kind":"affine", "slope":-0.075, "intercept":-0.3}},
+  {"id":"wrong-model-family", "expected_outcome":"agent_error", "expected_score":0,
+   "model":{"kind":"polynomial", "coefficients":[-0.3,0.075,0.01]}},
+  {"id":"invalid-schema", "expected_outcome":"agent_error", "expected_score":0,
+   "model":{"kind":"centered", "slope":0.075}}
+]

@@ -1,0 +1,13 @@
+{
+  "id": "force-calibration-v1",
+  "title": "力传感器线性标定",
+  "source": {
+    "kind": "original_synthetic",
+    "license": "Apache-2.0",
+    "description": "本项目以独立随机种子、量纲、参数和量程生成的模拟力—电压观测，不是真实实验或外部公开数据集。",
+    "generation": {"seed": 907, "slope": 0.075, "intercept": -0.3, "uniform_noise": 0.015},
+    "split": "完整序列下标为0、3、6、9的行作validation，其余作train；固定切分，不用于模型选择。"
+  },
+  "units": {"x": "newton", "y": "millivolt"},
+  "rubric": {"slope_bounds": [0.04, 0.1], "max_validation_rmse": 0.025}
+}

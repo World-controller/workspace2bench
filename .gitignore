@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+# NIST SRD 140 redistribution permission is not established.
+materials/nist/*/source.dat
+runs/
+dist/

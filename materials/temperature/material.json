@@ -1,0 +1,13 @@
+{
+  "id": "temperature-calibration-v1",
+  "title": "温度传感器线性标定",
+  "source": {
+    "kind": "original_synthetic",
+    "license": "Apache-2.0",
+    "description": "本项目独立生成的模拟温度—电压观测，不是真实测量或外部公开数据集。",
+    "generation": {"seed": 101, "slope": 0.02, "intercept": 0.5, "uniform_noise": 0.002},
+    "split": "完整序列下标为0、3、6、9的行作validation，其余作train；固定切分，不用于模型选择。"
+  },
+  "units": {"x": "degree_C", "y": "volt"},
+  "rubric": {"slope_bounds": [0.01, 0.03], "max_validation_rmse": 0.003}
+}
