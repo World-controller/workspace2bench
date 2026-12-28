@@ -1,6 +1,14 @@
 ---
 license: apache-2.0
-task: other
+text:
+  conversational:
+    languages:
+    - en
+    - cn
+    type:
+    - task-qa
+    size_scale:
+    - 0-100
 language:
 - zh
 - en
@@ -8,6 +16,13 @@ tags:
 - agent
 - evaluation
 - scientific-computing
+configs:
+- config_name: default
+  data_files:
+  - split: development
+    path: runs/v04-llm-baseline/dataflow/development.jsonl
+  - split: heldout
+    path: runs/v04-llm-baseline/dataflow/heldout.jsonl
 ---
 
 # Workspace2Bench v0.4.0
